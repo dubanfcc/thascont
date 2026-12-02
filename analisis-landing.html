@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Análisis de la landing de THASCONT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#0a1e12; --mint:#e6f3ea; --paper:#f4f8f5; --brand:#0f8a2f; --light:#5fd37b; --soft:#4a5c4e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:'Archivo',system-ui,sans-serif; color:var(--ink); background:var(--paper); line-height:1.55; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  header { background:var(--ink); color:var(--paper); padding:72px 0 56px; }
+  header .eyebrow { color:var(--light); font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; }
+  h1 { font-variation-settings:'wdth' 78,'wght' 700; font-size:clamp(2.4rem,5vw,4.25rem); line-height:1.03; text-transform:uppercase; margin:14px 0 0; }
+  header p { max-width:62ch; color:rgba(244,248,245,.75); margin:20px 0 0; }
+  main { padding:56px 0 88px; }
+  h2 { font-variation-settings:'wdth' 80,'wght' 700; font-size:clamp(1.6rem,3vw,2.4rem); text-transform:uppercase; margin:0 0 8px; }
+  h3 { font-size:1.0625rem; text-transform:uppercase; letter-spacing:.04em; margin:0 0 8px; }
+  section { margin-bottom:64px; }
+  .lead { color:var(--soft); max-width:70ch; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:24px; }
+  .metric { border-top:2px solid var(--brand); padding-top:14px; }
+  .metric b { display:block; font-variation-settings:'wdth' 80,'wght' 700; font-size:2rem; line-height:1; color:var(--brand); }
+  .metric span { display:block; font-size:.8125rem; color:var(--soft); margin-top:8px; }
+  table { width:100%; border-collapse:collapse; margin-top:20px; font-size:.9375rem; }
+  th,td { text-align:left; padding:12px 10px; border-bottom:1px solid rgba(10,30,18,.14); vertical-align:top; }
+  th { font-size:.6875rem; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); }
+  td:first-child { font-weight:700; white-space:nowrap; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:99px; font-size:.6875rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+  .p0 { background:#fde7e4; color:#a22b1a; }
+  .p1 { background:#fff0d8; color:#8a5200; }
+  .p2 { background:#e4eee7; color:#26603a; }
+  .ok { background:#dff3e3; color:#0b6b28; }
+  .finding { border-top:1px solid rgba(10,30,18,.16); padding:20px 0; }
+  .finding:last-child { border-bottom:1px solid rgba(10,30,18,.16); }
+  .finding p { margin:6px 0 0; max-width:78ch; }
+  .fix { margin-top:10px; padding:10px 14px; background:#fff; border-left:3px solid var(--brand); font-size:.875rem; }
+  code { background:rgba(10,30,18,.07); padding:1px 5px; border-radius:4px; font-size:.875em; }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px; }
+  footer { background:var(--ink); color:rgba(244,248,245,.6); padding:28px 0; font-size:.8125rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Auditoría · 1 de diciembre de 2026</p>
+    <h1>La landing de THASCONT</h1>
+    <p>Análisis de la versión construida, contrastado con las referencias que elegimos y con las prácticas habituales de landings de servicios. Los datos se midieron sobre la página real en 1440 × 900 y 375 × 812.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>Veredicto</h2>
+  <p class="lead">El sistema visual está resuelto y es coherente: paleta, tipografía y gesture propio sobreviven de la hoja de dirección de arte. El contenido es honesto —no hay testimonios inventados, ni logo de la DIAN, ni cifras decorativas—. El problema ya no es estético: es de <strong>extensión, jerarquía y un fallo técnico que puede dejar la página vacía</strong>.</p>
+  <div class="grid">
+    <div class="metric"><b>12.905 px</b><span>Altura en escritorio · unas 14 pantallas</span></div>
+    <div class="metric"><b>14.653 px</b><span>Altura en móvil · unas 18 pantallas</span></div>
+    <div class="metric"><b>~1.250</b><span>Palabras en 15 bloques</span></div>
+    <div class="metric"><b>24–84 KB</b><span>Peso de cada imagen optimizada</span></div>
+    <div class="metric"><b>16 / 24 px</b><span>Cuerpo de texto y interlineado</span></div>
+    <div class="metric"><b>0</b><span>Desbordamiento horizontal en móvil</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Lo que funciona</h2>
+  <div class="cols">
+    <div class="finding">
+      <h3>Una sola acción principal</h3>
+      <p>WhatsApp aparece en navegación, hero, cierre y barra flotante. El teléfono se trata como enlace secundario y "Ver ruta" dejó de ser botón verde. No compiten dos CTAs.</p>
+    </div>
+    <div class="finding">
+      <h3>Imágenes ligeras y limpias</h3>
+      <p>WebP de 24 a 84 KB, con las marcas "Pavo" removidas en las dos generadas por Flow. No hay una sola imagen de relleno.</p>
+    </div>
+    <div class="finding">
+      <h3>Base de accesibilidad correcta</h3>
+      <p>Cuerpo a 16 px con interlineado 24 px, contraste alto sobre verde pino, acordeón con <code>&lt;details&gt;</code> nativo y sin desbordamiento en 375 px.</p>
+    </div>
+    <div class="finding">
+      <h3>Ritmo claro / oscuro</h3>
+      <p>Alternancia consistente entre tinte, blanco y verde pino. La página se lee como un sistema y no como plantillas pegadas.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Hallazgos priorizados</h2>
+
+  <div class="finding">
+    <h3><span class="pill p0">P0</span> Sin JavaScript la página queda vacía</h3>
+    <p><code>.reveal { opacity: 0 }</code> se aplica siempre y solo el observador añade <code>.is-visible</code>. Si un script falla o el navegador bloquea JS, todo el contenido queda invisible. Es el fallo más grave de la auditoría.</p>
+    <div class="fix"><strong>Corrección:</strong> añadir <code>document.documentElement.classList.add('js')</code> en línea en el <code>&lt;head&gt;</code> y cambiar la regla a <code>.js .reveal { opacity: 0 }</code>. Con JS desactivado, el contenido se ve entero.</div>
+  </div>
+
+  <div class="finding">
+    <h3><span class="pill p0">P0</span> La página es demasiado larga</h3>
+    <p>14 pantallas en escritorio y 18 en móvil. Cada sección reserva entre 64 y 112 px de padding vertical; con 15 bloques, solo el aire sobrante suma más de 3.000 px. Las secciones con menos densidad son Equipo (1.501 px para 81 palabras), Servicios (1.223 px / 174 palabras) y Compromiso (1.062 px / 127 palabras).</p>
+    <div class="fix"><strong>Corrección:</strong> bajar el padding a 48–72 px y fusionar dos pares: promesa + compromiso dicen esencialmente lo mismo; Fundador y Equipo repiten a Ancízar. Objetivo realista: 9–11 pantallas.</div>
+  </div>
+
+  <div class="finding">
+    <h3><span class="pill p1">P1</span> Doce títulos del mismo tamaño</h3>
+    <p>Hay doce <code>h2</code> a 60 px en escritorio y 32 px en móvil. Cuando todo mide igual, nada destaca: el lector no distingue la promesa principal de una pregunta frecuente.</p>
+    <div class="fix"><strong>Corrección:</strong> dos o tres titulares "manifiesto" a 60 px (promesa, por qué, cierre) y el resto a 36–40 px. Jerarquía visual, no repetición.</div>
+  </div>
+
+  <div class="finding">
+    <h3><span class="pill p1">P1</span> Etiquetas a 11 px</h3>
+    <p>Muchas etiquetas en mayúsculas usan <code>0.6875rem</code> (11 px) con tracking amplio. Es un tamaño aceptable para una leyenda aislada, pero no para las etiquetas de dirección, horario, cobertura y credenciales que se leen en móvil.</p>
+    <div class="fix"><strong>Corrección:</strong> subirlas a 12 px y reducir un poco el tracking. La lectura mejora sin cambiar el diseño.</div>
+  </div>
+
+  <div class="finding">
+    <h3><span class="pill p1">P1</span> Mensajes repetidos</h3>
+    <p>"20 años y más de 50 empresas" aparece en el hero, en el retrato del fundador y en Trayectoria. "Nuestra promesa" y "Nuestro compromiso" son dos formas de decir lo mismo. Beneficios y Servicios también se solapan parcialmente.</p>
+    <div class="fix"><strong>Corrección:</strong> dejar las cifras solo en Trayectoria —donde tienen sentido y van medidas— y quitarlas del hero y del párrafo del fundador.</div>
+  </div>
+
+  <div class="finding">
+    <h3><span class="pill p1">P1</span> Cinco personas en la foto, cuatro nombres</h3>
+    <p>El titular ya se neutralizó a "Las personas detrás de los números", pero la foto de grupo muestra a la mujer de camisa azul a la izquierda, que no aparece en el texto. Es la única incongruencia de contenido que salta a la vista.</p>
+    <div class="fix"><strong>Corrección:</strong> dar el nombre o recortar la foto. Mientras tanto, la ficha queda incompleta.</div>
+  </div>
+
+  <div class="finding">
+    <h3><span class="pill p2">P2</span> Detalles de rendimiento</h3>
+    <p>El logo se sirve como PNG de 807 × 494 para mostrarse a 32 y 40 px. El hero mide 1.312 px y se estira a 1.440 px; en pantallas retina necesitaría 2.560 px. Siguen en <code>public/</code> tres archivos antiguos sin uso que pesan entre 672 y 740 KB cada uno.</p>
+    <div class="fix"><strong>Corrección:</strong> convertir el logo a SVG o reducirlo a 64 px, pedir el hero a 2560 × 1440 y retirar los archivos heredados cuando confirmes que no los necesitas.</div>
+  </div>
+
+  <div class="finding">
+    <h3><span class="pill p2">P2</span> La barra de cookies tapa la fila legal</h3>
+    <p>Aparece fija abajo y, en la primera pantalla, cubre parte de "Privacidad" y "Términos" en el pie. El script funciona y se cierra con "Entendido".</p>
+    <div class="fix"><strong>Corrección:</strong> hacerla más baja o dejar 90 px de espacio reservado en el pie.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Comparación con las referencias elegidas</h2>
+  <table>
+    <thead><tr><th>Referencia</th><th>Lo que aportaba</th><th>Estado en la landing</th></tr></thead>
+    <tbody>
+      <tr><td>Trona</td><td>Marquesina con palabras rellenas y en contorno; pastilla oscura sobre foto; tipografía a escala.</td><td><span class="pill ok">Adoptado</span> marquesina y pastilla. <span class="pill p2">Pendiente</span> letras como máscara y hero sin navegación.</td></tr>
+      <tr><td>Finaroa</td><td>Display condensada en mayúsculas con cuerpo ligero y pequeño; verde pino y menta.</td><td><span class="pill ok">Adoptado</span> con Archivo variable en lugar de Inter.</td></tr>
+      <tr><td>Glidance</td><td>Un solo gesto gráfico que atraviesa todo el sitio.</td><td><span class="pill ok">Adoptado</span> el arco. <span class="pill p1">Vigilar</span> aparece en demasiados lugares y corre el riesgo de dejar de ser singular.</td></tr>
+      <tr><td>Numeral</td><td>El artefacto financiero real como héroe.</td><td><span class="pill p2">Descartado</span> con razón: habría exigido documentos falsos.</td></tr>
+      <tr><td>Pilot</td><td>Relato problema → construido → resultado, con asesores identificados.</td><td><span class="pill ok">Adoptado</span> problema/solución y fundador con nombre. <span class="pill p2">Sin casos</span> porque no hay testimonios verificables.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Qué no cambiaría</h2>
+  <p class="lead">La foto del hero, la cinta del calendario, la pastilla sobre la foto de las manos, el retrato del fundador con los diplomas y la decisión de no usar logo de la DIAN ni testimonios inventados. Son las partes que hacen que esta landing se parezca a THASCONT y no a una plantilla.</p>
+</section>
+
+</main>
+
+<footer><div class="wrap">Análisis interno de la landing de THASCONT · no se publica</div></footer>
+</body>
+</html>

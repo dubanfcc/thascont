@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+
+interface Member {
+  name: string;
+  role: string;
+  note?: string;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  members: Member[];
+  groupImage: ImageMetadata;
+  groupAlt: string;
+}
+
+const { eyebrow, title, intro, members, groupImage, groupAlt } = Astro.props;
+---
+
+<section class="section team" id="equipo">
+  <div class="wrap">
+    <div class="reveal team__head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="team__title">{title}</h2>
+      <p class="team__intro">{intro}</p>
+    </div>
+
+    <div class="team__layout">
+      <figure class="reveal team__group">
+        <Image
+          src={groupImage}
+          alt={groupAlt}
+          widths={[720, 1376]}
+          sizes="(max-width: 899px) 92vw, 620px"
+          format="webp"
+          quality={84}
+          loading="lazy"
+          class="team__group-img"
+        />
+      </figure>
+
+      <ul class="team__grid">
+        {
+          members.map((member) => (
+            <li class="reveal member">
+              <h3 class="member__name">{member.name}</h3>
+              <p class="member__role">{member.role}</p>
+              {member.note && <p class="member__note">{member.note}</p>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .team {
+    background: rgb(var(--card));
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .team__title {
+    margin-top: 0.875rem;
+    max-width: 22ch;
+    font-variation-settings: 'wdth' 78, 'wght' 700;
+    text-transform: uppercase;
+    font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink));
+  }
+
+  .team__intro {
+    margin-top: 1.25rem;
+    max-width: 62ch;
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.55;
+    color: rgb(var(--ink-soft));
+  }
+
+  .team__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4vw, 3rem);
+    align-items: start;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .team__group {
+    margin: 0;
+  }
+
+  .team__group-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-lg, 1rem);
+  }
+
+  .team__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .member {
+    padding-block: clamp(1.25rem, 2.2vw, 1.75rem);
+    border-top: 1px solid rgb(var(--ink) / 0.16);
+  }
+
+  .member__name {
+    font-variation-settings: 'wdth' 82, 'wght' 700;
+    text-transform: uppercase;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    color: rgb(var(--ink));
+  }
+
+  .member__role {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgb(var(--brand));
+  }
+
+  .member__note {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: rgb(var(--ink-soft));
+  }
+
+  @media (min-width: 900px) {
+    .team__layout {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+  }
+</style>

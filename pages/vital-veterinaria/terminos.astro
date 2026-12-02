@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../src/layouts/BaseLayout.astro';
+import * as content from './content';
+
+const nap = content.nap;
+const site = Astro.site?.origin ?? 'https://vital-veterinaria.pages.dev';
+---
+
+<BaseLayout
+  title="Términos y condiciones | Clínica Veterinaria Vital Villeta"
+  description="Condiciones de uso del sitio y del servicio de agendamiento de Clinica Veterinaria Vital Villeta, urgencias veterinarias 24 horas en Villeta."
+  canonical={new URL('/terminos/', site).href}
+>
+  <main id="contenido" class="section">
+    <div class="wrap max-w-[680px]">
+      <p class="eyebrow">Legal</p>
+      <h1 class="mt-2 text-4xl font-semibold text-ink">Términos y condiciones</h1>
+      <p class="mt-4 text-base text-ink-soft">
+        Última actualización: octubre de 2026. Al usar este sitio aceptas estas condiciones.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Qué ofrece este sitio</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Este sitio informa sobre los servicios de {nap.brandSub} y permite dejar tus datos para
+        agendar una consulta o reportar una urgencia. La información publicada no reemplaza el
+        criterio del médico veterinario ni constituye diagnóstico a distancia.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Urgencias</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Si tu mascota está en riesgo, no esperes respuesta por escrito. Llama al
+        {nap.phonePrimaryDisplay} o preséntate en {nap.address}, abierta las 24 horas todos los días.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Agendamiento</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Enviar el formulario es una solicitud de contacto, no una cita confirmada. La cita queda
+        confirmada cuando la clínica te responde por llamada, WhatsApp o correo. La disponibilidad de
+        cada servicio depende de la agenda del día.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Valores y pagos</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Los precios de consulta, exámenes y procedimientos se informan antes de iniciar la atención
+        y pueden variar según la complejidad del caso. En urgencias, la estabilización se realiza
+        primero y luego se acuerda la forma de pago.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Uso del sitio</h2>
+      <ul class="mt-2 flex flex-col gap-2 text-base text-ink-soft">
+        <li>No está permitido usar este sitio para enviar información falsa o de terceros sin su permiso.</li>
+        <li>Los textos, fotos y marcas del sitio pertenecen a la clínica y no se pueden reutilizar sin autorización.</li>
+        <li>Los enlaces a servicios externos, como mapas o redes sociales, se rigen por sus propias condiciones.</li>
+      </ul>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Cambios</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Podemos actualizar estos términos cuando cambien los servicios o la normativa aplicable. La
+        versión vigente es la publicada en esta página.
+      </p>
+
+      <p class="mt-8 text-base">
+        <a href="/" class="font-semibold text-brand-hover underline">Volver al inicio</a>
+      </p>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import heroDesktop from '../../pages/vital-veterinaria/assets/vital-2.jpg';
+import heroMobile from '../../pages/vital-veterinaria/assets/vital-4.jpg';
+
+interface Props {
+  eyebrow: string;
+  headlineTop: string;
+  headlineBottom: string;
+  sub: string;
+  ctaLabel: string;
+  ctaHref: string;
+  phoneDisplay: string;
+  phoneHref: string;
+  whatsappHref: string;
+  proof: string[];
+}
+
+const {
+  eyebrow,
+  headlineTop,
+  headlineBottom,
+  sub,
+  ctaLabel,
+  ctaHref,
+  phoneDisplay,
+  phoneHref,
+  whatsappHref,
+  proof,
+} = Astro.props;
+---
+
+<section id="inicio" class="section pb-8 md:pb-16">
+  <div class="wrap grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,360px)] md:items-center">
+    <div class="reveal">
+      <p class="eyebrow">{eyebrow}</p>
+
+      <!-- B5: unico lugar con gradiente, y solo sobre el texto -->
+      <h1 class="hero-gradient mt-2 max-w-[680px] text-5xl font-semibold md:text-6xl">
+        {headlineTop}<br />{headlineBottom}
+      </h1>
+
+      <p class="mt-4 max-w-[680px] text-lg text-ink-soft">{sub}</p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-2">
+        <a href={ctaHref} class="btn-primary">
+          {ctaLabel}
+          <Icon name="arrow-right" size={20} />
+        </a>
+        <a href={phoneHref} class="btn-ghost">
+          <Icon name="phone" size={20} />
+          {phoneDisplay}
+        </a>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener"
+          class="btn-ghost"
+          aria-label="Escribir por WhatsApp"
+        >
+          <Icon name="whatsapp-logo" size={20} />
+          WhatsApp
+        </a>
+      </div>
+
+      <!-- Señal de prueba justo bajo el CTA -->
+      <ul class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold text-ink">
+        {
+          proof.map((item) => (
+            <li class="flex items-center gap-2">
+              <Icon name="check-circle" size={16} class="text-brand" />
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="reveal">
+      <div class="relative rounded-2xl border border-ink/10 bg-card p-2 shadow-hard">
+        <Image
+          src={heroDesktop}
+          alt="Consulta en Clinica Veterinaria Vital, Villeta"
+          widths={[360, 720]}
+          sizes="(max-width: 768px) 100vw, 360px"
+          format="webp"
+          quality={78}
+          loading="eager"
+          fetchpriority="high"
+          class="radius-inner hidden h-full w-full object-cover md:block"
+        />
+        <Image
+          src={heroMobile}
+          alt="Profesional de Clinica Veterinaria Vital atendiendo a un paciente"
+          widths={[360, 720]}
+          sizes="100vw"
+          format="webp"
+          quality={78}
+          loading="eager"
+          fetchpriority="high"
+          class="radius-inner h-full w-full object-cover md:hidden"
+        />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,215 @@
+---
+import Icon from './Icon.astro';
+
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  brandTop: string;
+  brandSub: string;
+  links: NavLink[];
+  phoneDisplay: string;
+  phoneHref: string;
+  ctaHref: string;
+  ctaLabel: string;
+  whatsappHref: string;
+  /** Letra del isotipo cuando el cliente no tiene logo en imagen. */
+  brandMark?: string;
+  /** Logo en public/ (png o svg). Tiene prioridad sobre brandMark. */
+  logoSrc?: string;
+}
+
+const {
+  brandTop,
+  brandSub,
+  links,
+  phoneDisplay,
+  phoneHref,
+  ctaHref,
+  ctaLabel,
+  whatsappHref,
+  brandMark = 'V',
+  logoSrc,
+} = Astro.props;
+---
+
+<header class="sticky top-0 z-40">
+  <nav class="nav-island px-2 py-2" aria-label="Navegación principal">
+    <div class="flex items-center gap-2">
+      <a
+        href="#inicio"
+        class="flex items-center gap-2 rounded-full px-3 py-1 transition-all duration-700 ease-fluid hover:bg-brand-tint"
+      >
+        {
+          logoSrc ? (
+            <img src={logoSrc} alt="" width="32" height="32" class="h-8 w-8 object-contain" />
+          ) : (
+            <span
+              class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-base font-semibold text-white"
+              aria-hidden="true">{brandMark}</span
+            >
+          )
+        }
+        <span class="flex flex-col leading-none">
+          <span class="text-base font-semibold text-ink">{brandTop}</span>
+          <span class="text-xs text-ink-soft">{brandSub}</span>
+        </span>
+      </a>
+
+      <ul class="hidden items-center lg:flex">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="rounded-full px-3 py-1 text-sm font-semibold text-ink/80 transition-all duration-700 ease-fluid hover:bg-brand-tint hover:text-brand-hover"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="hidden items-center gap-1 md:flex">
+        <a href={phoneHref} class="btn-ghost text-sm">
+          <Icon name="phone" size={16} />
+          {phoneDisplay}
+        </a>
+        <a href={ctaHref} class="btn-primary text-sm">{ctaLabel}</a>
+      </div>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="relative flex h-8 w-8 items-center justify-center rounded-lg border border-ink/15 md:hidden"
+        aria-expanded="false"
+        aria-controls="nav-overlay"
+        aria-label="Abrir menú"
+      >
+        <span class="sr-only">Menú</span>
+        <span
+          data-bar="1"
+          class="absolute h-0.5 w-5 rounded-full bg-ink transition-all duration-700 ease-fluid"
+        ></span>
+        <span
+          data-bar="2"
+          class="absolute h-0.5 w-5 translate-y-1.5 rounded-full bg-ink transition-all duration-700 ease-fluid"
+        ></span>
+        <span
+          data-bar="3"
+          class="absolute h-0.5 w-5 -translate-y-1.5 rounded-full bg-ink transition-all duration-700 ease-fluid"
+        ></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Expansión tipo modal con vidrio pesado (B7) -->
+  <div
+    id="nav-overlay"
+    hidden
+    class="fixed inset-0 z-50 hidden flex-col justify-between gap-6 bg-white/80 p-6 backdrop-blur-3xl md:hidden"
+  >
+    <div class="flex items-center justify-between">
+      <span class="text-base font-semibold text-ink">{brandTop}</span>
+      <button
+        type="button"
+        id="nav-close"
+        class="relative flex h-8 w-8 items-center justify-center rounded-lg border border-ink/15"
+        aria-label="Cerrar menú"
+      >
+        <span
+          class="absolute h-0.5 w-5 rotate-45 rounded-full bg-ink transition-all duration-700 ease-fluid"
+        ></span>
+        <span
+          class="absolute h-0.5 w-5 -rotate-45 rounded-full bg-ink transition-all duration-700 ease-fluid"
+        ></span>
+      </button>
+    </div>
+
+    <ul class="flex flex-col gap-1">
+      {
+        links.map((link, index) => (
+          <li>
+            <a
+              href={link.href}
+              data-nav-link
+              class="block translate-y-12 rounded-xl px-2 py-2 text-3xl font-semibold text-ink opacity-0 transition-all duration-700 ease-fluid"
+              style={`transition-delay: ${100 + index * 50}ms`}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex flex-col gap-2">
+      <a href={ctaHref} class="btn-primary w-full" data-nav-link>{ctaLabel}</a>
+      <div class="flex gap-2">
+        <a href={phoneHref} class="btn-ghost flex-1 text-sm">
+          <Icon name="phone" size={16} /> Llamar
+        </a>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener"
+          class="btn-ghost flex-1 text-sm"
+          data-nav-link
+        >
+          <Icon name="whatsapp-logo" size={16} /> WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const overlay = document.getElementById('nav-overlay');
+  const closeBtn = document.getElementById('nav-close');
+  const bars = toggle ? Array.from(toggle.querySelectorAll<HTMLElement>('[data-bar]')) : [];
+  let open = false;
+
+  const setOpen = (next: boolean) => {
+    if (!overlay || !toggle) return;
+    open = next;
+    toggle.setAttribute('aria-expanded', String(next));
+
+    if (next) {
+      overlay.hidden = false;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      // morfología hamburguesa a X: rotan y se trasladan, nunca desaparecen
+      bars[0]?.classList.add('rotate-45', 'translate-y-0');
+      bars[1]?.classList.add('scale-x-0');
+      bars[2]?.classList.add('-rotate-45', 'translate-y-0');
+      document.body.style.overflow = 'hidden';
+      overlay.querySelectorAll<HTMLElement>('[data-nav-link]').forEach((el) => {
+        el.classList.remove('translate-y-12', 'opacity-0');
+      });
+    } else {
+      bars[0]?.classList.remove('rotate-45', 'translate-y-0');
+      bars[1]?.classList.remove('scale-x-0');
+      bars[2]?.classList.remove('-rotate-45', 'translate-y-0');
+      document.body.style.overflow = '';
+      overlay.querySelectorAll<HTMLElement>('[data-nav-link]').forEach((el) => {
+        el.classList.add('translate-y-12', 'opacity-0');
+      });
+      window.setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        overlay.hidden = true;
+      }, 250);
+    }
+  };
+
+  toggle?.addEventListener('click', () => setOpen(!open));
+  closeBtn?.addEventListener('click', () => setOpen(false));
+  overlay?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && open) setOpen(false);
+  });
+</script>

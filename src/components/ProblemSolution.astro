@@ -1,0 +1,174 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  problemTitle: string;
+  problems: string[];
+  solutionTitle: string;
+  solutions: string[];
+}
+
+const { eyebrow, title, problemTitle, problems, solutionTitle, solutions } = Astro.props;
+
+// Los dos bloques vienen alineados en el contenido: misma situación,
+// antes y después. Mostrarlos como pares es lo que comunica el cambio.
+const rows = problems.map((problem, i) => ({
+  n: String(i + 1).padStart(2, '0'),
+  problem,
+  solution: solutions[i] ?? '',
+}));
+---
+
+<section class="section ps" id="por-que">
+  <div class="wrap">
+    <div class="reveal ps__head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="ps__title">{title}</h2>
+    </div>
+
+    <div class="ps__labels" aria-hidden="true">
+      <span></span>
+      <span>{problemTitle}</span>
+      <span>{solutionTitle}</span>
+    </div>
+
+    <div class="ps__rows">
+      {
+        rows.map((row) => (
+          <article class="ps__row">
+            <span class="ps__num" aria-hidden="true">{row.n}</span>
+
+            <div class="ps__before">
+              <span class="ps__label">{problemTitle}</span>
+              <p>{row.problem}</p>
+            </div>
+
+            <div class="ps__after">
+              <span class="ps__label">{solutionTitle}</span>
+              <p>{row.solution}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .ps {
+    background: rgb(var(--card));
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .ps__title {
+    margin-top: 0.875rem;
+    max-width: 24ch;
+    font-variation-settings: 'wdth' 78, 'wght' 700;
+    text-transform: uppercase;
+    font-size: clamp(2rem, 4.6vw, 3.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink));
+  }
+
+  .ps__labels,
+  .ps__row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1rem, 2.5vw, 2.5rem);
+  }
+
+  .ps__labels {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-bottom: 0.875rem;
+    border-bottom: 1px solid rgb(var(--ink) / 0.16);
+    font-variation-settings: 'wdth' 96, 'wght' 650;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    color: rgb(var(--ink-soft));
+  }
+
+  .ps__row {
+    align-items: start;
+    padding-block: clamp(1.25rem, 2.4vw, 2rem);
+    border-bottom: 1px solid rgb(var(--ink) / 0.12);
+  }
+
+  .ps__num {
+    font-variation-settings: 'wdth' 90, 'wght' 650;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: rgb(var(--brand));
+    padding-top: 0.25rem;
+  }
+
+  .ps__before p,
+  .ps__after p {
+    font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+    line-height: 1.5;
+  }
+
+  .ps__before p {
+    color: rgb(var(--ink-soft));
+  }
+
+  .ps__after p {
+    color: rgb(var(--ink));
+    font-variation-settings: 'wdth' 100, 'wght' 550;
+  }
+
+  .ps__label {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .ps {
+      padding-block: 2.25rem;
+    }
+
+    .ps__title {
+      font-size: clamp(1.75rem, 7vw, 2.25rem);
+    }
+
+    .ps__labels {
+      display: none;
+    }
+
+    .ps__row {
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: 0.75rem;
+      padding-block: 0.875rem;
+    }
+
+    .ps__before p,
+    .ps__after p {
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+
+    .ps__num {
+      grid-row: 1 / span 2;
+    }
+
+    .ps__label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-variation-settings: 'wdth' 96, 'wght' 650;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.625rem;
+      color: rgb(var(--ink-soft));
+    }
+
+    .ps__after {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed rgb(var(--brand) / 0.4);
+    }
+
+    .ps__after .ps__label {
+      color: rgb(var(--brand));
+    }
+  }
+</style>

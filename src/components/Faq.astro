@@ -1,0 +1,186 @@
+---
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  items: FaqItem[];
+  closing: string;
+}
+
+const { eyebrow, title, intro, items, closing } = Astro.props;
+---
+
+<section class="section faq" id="preguntas">
+  <div class="wrap faq__grid">
+    <div class="reveal faq__head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="faq__title">{title}</h2>
+      <p class="faq__intro">{intro}</p>
+    </div>
+
+    <div class="faq__list">
+      {
+        items.map((item) => (
+          <details class="reveal faq__item">
+            <summary>
+              <span>{item.q}</span>
+              <span class="faq__plus" aria-hidden="true"></span>
+            </summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+      <p class="faq__closing">{closing}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: rgb(var(--cream));
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .faq__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .faq__title {
+    margin-top: 0.875rem;
+    max-width: 20ch;
+    font-variation-settings: 'wdth' 78, 'wght' 700;
+    text-transform: uppercase;
+    font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink));
+  }
+
+  .faq__intro {
+    margin-top: 1.25rem;
+    max-width: 46ch;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgb(var(--ink-soft));
+  }
+
+  .faq__item {
+    border-top: 1px solid rgb(var(--ink) / 0.18);
+  }
+
+  .faq__item:last-of-type {
+    border-bottom: 1px solid rgb(var(--ink) / 0.18);
+  }
+
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-block: 1.25rem;
+    cursor: pointer;
+    list-style: none;
+    font-variation-settings: 'wdth' 88, 'wght' 650;
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.35;
+    color: rgb(var(--ink));
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__plus {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+
+  .faq__plus::before,
+  .faq__plus::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: rgb(var(--brand));
+    transition: transform 350ms ease;
+  }
+
+  .faq__plus::after {
+    transform: rotate(90deg);
+  }
+
+  .faq__item[open] .faq__plus::after {
+    transform: rotate(0deg);
+  }
+
+  .faq__item > p {
+    max-width: 62ch;
+    margin: 0;
+    padding-bottom: 1.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: rgb(var(--ink-soft));
+  }
+
+  .faq__closing {
+    margin-top: 1.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: rgb(var(--ink-soft));
+  }
+
+  @media (max-width: 899px) {
+    .faq {
+      padding-block: 2.25rem;
+    }
+
+    .faq__grid {
+      gap: 1.5rem;
+    }
+
+    .faq__title {
+      font-size: clamp(1.625rem, 6.6vw, 2.25rem);
+    }
+
+    .faq__intro {
+      margin-top: 0.75rem;
+      font-size: 0.9375rem;
+    }
+
+    .faq__item summary {
+      padding-block: 0.875rem;
+      gap: 1rem;
+      font-size: 0.9375rem;
+    }
+
+    .faq__item > p {
+      padding-bottom: 1rem;
+      font-size: 0.875rem;
+      line-height: 1.55;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .faq__grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq__plus::before,
+    .faq__plus::after {
+      transition: none;
+    }
+  }
+</style>

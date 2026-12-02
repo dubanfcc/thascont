@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.astro/
+incoming/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+.vercel
+.wrangler
+
+# Perfil de Chrome y capturas de la herramienta de QA: pesan cientos de MB
+# y no forman parte del sitio. Los scripts de .workbuddy-ai/tools si se versionan.
+.workbuddy-ai/tmp/
+.workbuddy-ai/refs/
+.workbuddy-ai/memory/
+
+# Artefacto de Windows: un archivo con nombre de dispositivo reservado.
+# No se puede borrar ni versionar; se ignora para que git no falle.
+nul

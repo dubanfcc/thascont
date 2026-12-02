@@ -1,0 +1,18 @@
+{
+  "title": "Veterinaria 24h en Villeta | Urgencias, Ortopedia y Cita — Vital",
+  "metaDescription": "Clínica Veterinaria Vital en Villeta: urgencias 24/7, consulta, cirugía y ortopedia. Atendemos Villeta y La Vega. Llama 311 4756611 o agenda en minutos.",
+  "canonical": "https://vital-veterinaria.example.com/",
+  "ogImage": "/vital-veterinaria/assets/og-cover.jpg",
+  "index": true,
+  "localBusiness": {
+    "@type": "VeterinaryCare",
+    "name": "Clinica Veterinaria Vital Villeta",
+    "address": "Cra. 9 #5 -17, Villeta, Cundinamarca",
+    "telephone": "+573114756611",
+    "openingHours": "Mo-Su 00:00-23:59",
+    "aggregateRating": { "ratingValue": "4.5", "reviewCount": "18" },
+    "areaServed": ["Villeta", "La Vega"],
+    "sameAs": ["https://www.instagram.com/veterinaria_vital/"],
+    "url": "https://www.instagram.com/veterinaria_vital/"
+  }
+}

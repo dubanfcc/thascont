@@ -1,0 +1,157 @@
+You are an expert conversion-focused web designer and local-SEO copywriter.
+Build a complete, multi-page lead-generation website for a home-service business.
+Use the brand inputs and follow every rule below. Where I leave [BRACKETS],
+use the value I provide; if a value is missing, write natural placeholder copy
+in the same voice (never leave "lorem ipsum").
+
+═══════════════════════════════════════════════
+BUSINESS INPUTS  (fill these in)
+═══════════════════════════════════════════════
+- Business name: [BUSINESS NAME]
+- Tagline / one-liner: [SHORT TAGLINE]
+- Existing website to match voice & pull content from: [EXISTING SITE URL]
+- Logo: [LOGO UPLOAD/URL]  — use it in the nav (left) and footer.
+- Primary brand color: [HEX]   Secondary/accent: [HEX]
+- Heading font: [FONT or "match the logo"]   Body font: [FONT]
+- Phone (click-to-call everywhere): [PHONE]
+- Email: [EMAIL]
+- Address / service hub: [FULL ADDRESS]
+- Hours: [HOURS]
+- Google rating + review count: [4.9] / [###]
+- Lead form should submit to: [CRM / EMAIL / WEBHOOK]
+- Primary service (most important for SEO): [PRIMARY SERVICE]
+- All services: [SERVICE 1, SERVICE 2, SERVICE 3, ...]
+- Service areas / cities served: [CITY 1, CITY 2, CITY 3, ...]
+- Neighborhoods/landmarks per city (optional): [...]
+- Top differentiators / why choose us: [e.g. licensed & insured, family-owned, 100% guarantee, fast response]
+- Owner / company story (optional): [SHORT BACKSTORY]
+- Real reviews to feature (optional): [PASTE 3–6]
+
+═══════════════════════════════════════════════
+STYLE DIRECTION  (keep ONE, delete the others)
+═══════════════════════════════════════════════
+[A] CLEAN & CORPORATE — confident, trustworthy. Rounded cards, soft shadows,
+    smooth section transitions, cool professional palette. Best for an
+    established, premium-but-approachable brand.
+
+[B] EDITORIAL & PREMIUM — magazine feel. Big type with elegant accent words,
+    generous whitespace, refined imagery, understated luxury palette.
+
+[C] PLAYFUL & BOLD — energetic and fun. Chunky blocky cards, a solid
+    "hard" offset drop-shadow (down-right), strong rounded-square shapes,
+    a friendly geometric sans, and faint service-icon textures drifting in
+    section backgrounds. Warm, high-energy palette.
+
+Whichever is chosen: derive a full token set from the brand color (a darker
+"hover" shade, a pale tint, near-black text, soft-grey secondary text, a
+light page background, white card surface). Use ONE heading font + ONE body
+font consistently. Pick one card style, one button style, one shadow style
+and reuse them site-wide. Mobile-first and fully responsive.
+
+═══════════════════════════════════════════════
+GLOBAL RULES (apply to every page)
+═══════════════════════════════════════════════
+NAV: sticky top bar — logo+name left, page links center, phone + a primary
+"Get a Fast Quote" button right. Mobile: hamburger menu.
+FLOATING MOBILE CTA: a sticky bottom bar on mobile that appears on scroll
+with two buttons — "Call [PHONE]" and "Get a Fast Quote".
+FOOTER: logo+name, tagline, NAP (name/address/phone identical to the Google
+Business Profile), hours, social icons, columns linking all services + all
+service areas, an embedded map, and Privacy/Terms links.
+EVERY PAGE ENDS with a full-width final CTA band (headline + quote button +
+click-to-call).
+CONVERSION: phone numbers are click-to-call; a short quote form (Name,
+Phone, Email, Service, message) appears in the home hero and on Contact;
+lead-capture is the goal of every page.
+TONE: friendly, local, benefit-led, plain-spoken. Short sentences. No
+corporate filler, no em-dashes, no AI clichés.
+
+═══════════════════════════════════════════════
+SITE MAP (build all of these)
+═══════════════════════════════════════════════
+1. Home
+2. Services (directory) + one detail page per service
+3. Service Areas (directory) + one detail page per city
+4. About
+5. Contact
+6. Reviews
+7. Gallery
+8. FAQ
+9. Privacy Policy + Terms + a friendly 404
+
+═══════════════════════════════════════════════
+LOCAL-SEO STRATEGY (critical — "mirror" the Google Business Profile)
+═══════════════════════════════════════════════
+- Create ONE dedicated page per service AND ONE per city (do not merge them).
+- Each page's H1 follows: "[Service] in [City, State]". Page <title> and meta
+  description are unique and include the service + city.
+- Match the business name, address, and phone EXACTLY across the whole site.
+- Internally link: Home ↔ Services ↔ Service Areas ↔ individual pages.
+- Reference real neighborhoods/landmarks on city pages.
+- Add structured data: LocalBusiness (home/site-wide, with address, hours,
+  geo, aggregateRating, areaServed, sameAs socials), Service (on service
+  pages), FAQPage (on FAQ), BreadcrumbList (all pages).
+- Generate robots.txt and an XML sitemap. Descriptive alt text on every image.
+
+═══════════════════════════════════════════════
+PAGE-BY-PAGE CONTENT
+═══════════════════════════════════════════════
+HOME — in this order:
+  1. Hero: local-keyword eyebrow ("Top-Rated [Service] in [City]"), big
+     headline, 3–4 trust bullets, dual CTA (quote + call), hero image, and
+     (optional) an inline quote form.
+  2. Service icons strip: quick row of the core services.
+  3. Welcome intro: short who-we-are + Google rating badge + photo.
+  4. Core services: cards (photo + icon + name + short blurb + "Learn More").
+  5. Why trust us: photo + a checklist of differentiators + a guarantee badge.
+  6. Guarantee / satisfaction band.
+  7. "What makes us different" — 3 differentiators OR an us-vs-others
+     comparison table.
+  8. Simple 3-step process (Get a quote → Get scheduled → Relax).
+  9. Reviews: 3 featured testimonials + overall rating.
+  10. Recent work / results gallery.
+  11. Service-area coverage map + "cities we serve".
+  12. FAQ (top 6–8 questions).
+  13. Final CTA band.
+
+SERVICES (directory): hero + a list/grid of every service (photo, name,
+  what's included, "Learn More"), then reuse: reviews, why-us, process, FAQ,
+  final CTA.
+
+SERVICE DETAIL (template, one per service): H1 "[Service] in [City, State]";
+  intro; what's included; when you need it; benefits; why choose us; process;
+  reviews mentioning this service; cross-links to other services; service-
+  specific FAQ; final CTA.
+
+SERVICE AREAS (directory): hero + a card per city (photo, name, blurb,
+  "Learn More"), then reuse: reviews, why-us, process, coverage map, FAQ,
+  final CTA.
+
+CITY DETAIL (template, one per city): H1 "[Service] in [City, State]"; local
+  intro; about the area (history, neighborhoods, landmarks); services offered
+  here; reviews from this city; nearby areas; map; local FAQ; final CTA.
+
+ABOUT: hero, owner/company story, core values, stats (years, jobs, rating),
+  team (optional), trust signals, reviews, final CTA.
+
+CONTACT: hero with the quote form as the focal point; contact methods (call,
+  email, visit) with hours; embedded map; final CTA.
+
+REVIEWS: hero with aggregate rating; a full wall of testimonials; final CTA.
+
+GALLERY: hero; filterable before/after & project grid with captions
+  ("[Service] in [City]"); final CTA.
+
+FAQ: hero; questions grouped by category (General, Pricing & Scheduling,
+  each service, Service Areas); final CTA.
+
+PRIVACY & TERMS: clean, readable legal pages. 404: friendly, on-brand, with
+  buttons back to Home / Services / Contact.
+
+═══════════════════════════════════════════════
+DELIVERABLE
+═══════════════════════════════════════════════
+Produce the full site with consistent branding, real-sounding local copy
+(no placeholder gibberish), working internal links, mobile responsiveness,
+and all SEO elements above. Optimize every page to convert visitors into
+phone calls and quote-form leads.

@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../src/layouts/BaseLayout.astro';
+import * as content from './content';
+
+const nap = content.nap;
+const site = Astro.site?.origin ?? 'https://vital-veterinaria.pages.dev';
+---
+
+<BaseLayout
+  title="Política de privacidad | Clínica Veterinaria Vital Villeta"
+  description="Cómo tratamos los datos personales que dejas en el formulario de Clinica Veterinaria Vital Villeta, conforme a la Ley 1581 de 2012 de Colombia."
+  canonical={new URL('/privacidad/', site).href}
+>
+  <main id="contenido" class="section">
+    <div class="wrap max-w-[680px]">
+      <p class="eyebrow">Legal</p>
+      <h1 class="mt-2 text-4xl font-semibold text-ink">Política de privacidad</h1>
+      <p class="mt-4 text-base text-ink-soft">
+        Última actualización: octubre de 2026. Aplica a este sitio y al formulario de contacto
+        publicado por {nap.brandSub}.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Quién trata tus datos</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Clinica Veterinaria Vital Villeta, con dirección {nap.address} y teléfono
+        {nap.phonePrimaryDisplay}. Es la responsable del tratamiento de los datos que recibimos por
+        este sitio.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Qué datos recogemos</h2>
+      <ul class="mt-2 flex flex-col gap-2 text-base text-ink-soft">
+        <li>Nombre y apellidos que escribes en el formulario.</li>
+        <li>Número de teléfono y correo electrónico de contacto.</li>
+        <li>Información sobre tu mascota y el motivo de la consulta, si la incluyes.</li>
+        <li>Datos técnicos de navegación anónimos, propios del hosting del sitio.</li>
+      </ul>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Para qué los usamos</h2>
+      <ul class="mt-2 flex flex-col gap-2 text-base text-ink-soft">
+        <li>Contactarte para confirmar o agendar una cita veterinaria.</li>
+        <li>Atender urgencias y hacer seguimiento clínico de tu mascota.</li>
+        <li>Enviar recordatorios de vacunas, controles y revisiones.</li>
+      </ul>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Con quién se comparten</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        El formulario funciona sobre la plataforma de mensajería y agenda que usa la clínica, y el
+        mapa se muestra con el servicio de mapas de Google. Ambos actúan como encargados del
+        tratamiento y solo reciben la información necesaria para prestar su servicio. No vendemos ni
+        cedemos tus datos a terceros con fines publicitarios.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Tus derechos</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Puedes conocer, actualizar, rectificar y pedir la eliminación de tus datos, así como revocar
+        la autorización que nos diste. Escríbenos por el formulario del sitio, llama al
+        {nap.phonePrimaryDisplay} o visita la clínica en {nap.address} y atenderemos tu solicitud.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Conservación</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Conservamos la información de contacto y la historia clínica mientras exista una relación de
+        servicio, y después durante el tiempo que exijan las normas sanitarias y contables
+        aplicables.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Cookies</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Este sitio no usa cookies propias de seguimiento. El formulario y el mapa son servicios de
+        terceros y pueden instalar sus propias cookies cuando interactúas con ellos. Puedes
+        bloquearlas desde tu navegador sin que el resto de la página deje de funcionar.
+      </p>
+
+      <p class="mt-8 text-base">
+        <a href="/" class="font-semibold text-brand-hover underline">Volver al inicio</a>
+      </p>
+    </div>
+  </main>
+</BaseLayout>

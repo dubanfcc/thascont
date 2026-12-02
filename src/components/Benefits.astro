@@ -1,0 +1,130 @@
+---
+import Icon from './Icon.astro';
+
+interface Benefit {
+  icon: string;
+  title: string;
+  body: string;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  items: Benefit[];
+}
+
+const { eyebrow, title, items } = Astro.props;
+---
+
+<section class="section benefits" id="beneficios">
+  <div class="wrap">
+    <div class="reveal benefits__head">
+      <p class="benefits__eyebrow">{eyebrow}</p>
+      <h2 class="benefits__title">{title}</h2>
+    </div>
+
+    <ul class="benefits__grid">
+      {
+        items.map((item, i) => (
+          <li class="reveal benefit">
+            <div class="benefit__top">
+              <span class="benefit__num">{String(i + 1).padStart(2, '0')}</span>
+              <Icon name={item.icon} size={28} class="benefit__icon" />
+            </div>
+            <h3 class="benefit__title">{item.title}</h3>
+            <p class="benefit__body">{item.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .benefits {
+    background: #0a1e12;
+    color: #f4f8f5;
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .benefits__eyebrow {
+    font-variation-settings: 'wdth' 96, 'wght' 650;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.75rem;
+    color: #5fd37b;
+  }
+
+  .benefits__title {
+    margin-top: 0.875rem;
+    max-width: 22ch;
+    font-variation-settings: 'wdth' 78, 'wght' 700;
+    text-transform: uppercase;
+    font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: #f4f8f5;
+  }
+
+  .benefits__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .benefit {
+    padding-block: clamp(1.75rem, 3vw, 2.5rem);
+    border-top: 1px solid rgba(244, 248, 245, 0.18);
+  }
+
+  .benefit__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .benefit__num {
+    font-variation-settings: 'wdth' 90, 'wght' 650;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: #5fd37b;
+  }
+
+  .benefit__icon {
+    color: #5fd37b;
+    opacity: 0.85;
+  }
+
+  .benefit__title {
+    margin-top: 1.5rem;
+    font-variation-settings: 'wdth' 82, 'wght' 700;
+    text-transform: uppercase;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    line-height: 1.2;
+    color: #f4f8f5;
+  }
+
+  .benefit__body {
+    margin-top: 0.75rem;
+    max-width: 34ch;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: rgba(244, 248, 245, 0.68);
+  }
+
+  @media (min-width: 640px) {
+    .benefits__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .benefits__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

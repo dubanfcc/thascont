@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../../src/layouts/BaseLayout.astro';
+import Nav from '../../src/components/Nav.astro';
+import Hero from '../../src/components/Hero.astro';
+import TrustStrip from '../../src/components/TrustStrip.astro';
+import TaglineReveal from '../../src/components/TaglineReveal.astro';
+import ProblemSolution from '../../src/components/ProblemSolution.astro';
+import Benefits from '../../src/components/Benefits.astro';
+import Services from '../../src/components/Services.astro';
+import HowItWorks from '../../src/components/HowItWorks.astro';
+import SocialProof from '../../src/components/SocialProof.astro';
+import GhlForm from '../../src/components/GhlForm.astro';
+import Areas from '../../src/components/Areas.astro';
+import Faq from '../../src/components/Faq.astro';
+import RiskReversal from '../../src/components/RiskReversal.astro';
+import FinalCta from '../../src/components/FinalCta.astro';
+import Footer from '../../src/components/Footer.astro';
+import FloatingCta from '../../src/components/FloatingCta.astro';
+import seo from './seo.json';
+import * as content from './content';
+
+const site = Astro.site?.origin ?? 'https://vital-veterinaria.pages.dev';
+const canonical = new URL('/', site).href;
+const ogImage = new URL(seo.ogImage, site).href;
+
+const nap = content.nap;
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'VeterinaryCare',
+  '@id': `${canonical}#clinica`,
+  name: 'Clinica Veterinaria Vital Villeta',
+  description: seo.metaDescription,
+  url: canonical,
+  image: ogImage,
+  telephone: '+573114756611',
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Cra. 9 #5 -17',
+    addressLocality: 'Villeta',
+    addressRegion: 'Cundinamarca',
+    addressCountry: 'CO',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 5.0107, longitude: -74.4736 },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      opens: '00:00',
+      closes: '23:59',
+    },
+  ],
+  areaServed: [
+    { '@type': 'City', name: 'Villeta' },
+    { '@type': 'City', name: 'La Vega' },
+  ],
+  employee: {
+    '@type': 'Person',
+    name: 'Francisco Martínez Vásquez',
+    jobTitle: 'Médico Veterinario Zootecnista, director médico',
+  },
+  sameAs: ['https://www.instagram.com/veterinaria_vital/'],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.5',
+    reviewCount: '18',
+  },
+  review: [
+    {
+      '@type': 'Review',
+      author: { '@type': 'Person', name: 'Andrés Granados' },
+      reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
+      reviewBody:
+        'En verdad muchísimas gracias por la oportuna y especial atención médica veterinaria brindada a nuestro perrito Tomás. Nos ayudaron a que nuestro perrito se salvara y sanara de su delicada situación de salud.',
+    },
+    {
+      '@type': 'Review',
+      author: { '@type': 'Person', name: 'Valentina Ramírez' },
+      reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
+      reviewBody:
+        'Excelente atención y servicio por parte de los trabajadores, muy agradable las oficinas.',
+    },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios veterinarios',
+    itemListElement: content.services.items.map((item) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: item.title, description: item.body },
+    })),
+  },
+};
+
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: content.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: canonical },
+    { '@type': 'ListItem', position: 2, name: 'Veterinaria 24 horas en Villeta', item: canonical },
+  ],
+};
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.metaDescription}
+  canonical={canonical}
+  ogImage={ogImage}
+  schema={[localBusiness, faqPage, breadcrumbs]}
+>
+  <Nav
+    brandTop={nap.brandTop}
+    brandSub={nap.brandSub}
+    links={content.navLinks}
+    phoneDisplay={nap.phonePrimaryDisplay}
+    phoneHref={nap.phonePrimaryHref}
+    ctaHref="#agendar"
+    ctaLabel={content.hero.ctaLabel}
+    whatsappHref={nap.whatsappHref}
+  />
+
+  <main id="contenido">
+    <Hero
+      eyebrow={content.hero.eyebrow}
+      headlineTop={content.hero.headlineTop}
+      headlineBottom={content.hero.headlineBottom}
+      sub={content.hero.sub}
+      ctaLabel={content.hero.ctaLabel}
+      ctaHref="#agendar"
+      phoneDisplay={nap.phonePrimaryDisplay}
+      phoneHref={nap.phonePrimaryHref}
+      whatsappHref={nap.whatsappHref}
+      proof={content.hero.proof}
+    />
+
+    <TrustStrip
+      areaLabel={content.trustStrip.areaLabel}
+      areas={content.trustStrip.areas}
+      specialties={content.trustStrip.specialties}
+    />
+
+    <TaglineReveal lines={content.taglineLines} />
+
+    <ProblemSolution {...content.problemSolution} />
+
+    <Benefits {...content.benefits} />
+
+    <Services {...content.services} />
+
+    <HowItWorks {...content.howItWorks} />
+
+    <SocialProof {...content.socialProof} />
+
+    <GhlForm
+      formUrl={nap.formUrl}
+      formTitle="Formulario de contacto"
+      telHref={nap.phonePrimaryHref}
+      telDisplay={nap.phonePrimaryDisplay}
+      whatsappHref={nap.whatsappHref}
+      nextSteps={content.formSection.nextSteps}
+    />
+
+    <Areas
+      eyebrow={content.areas.eyebrow}
+      title={content.areas.title}
+      address={nap.address}
+      plusCode={nap.plusCode}
+      hours={content.areas.hours}
+      hoursNote="Urgencias todos los días, incluyendo festivos"
+      areas={content.trustStrip.areas}
+      coverageNote="Si estás en vereda o finca, cuéntanos y coordinamos"
+      mapEmbed={content.areas.mapEmbed}
+      mapTitle={content.areas.mapTitle}
+      mapIframeTitle="Mapa de ubicación de Clínica Veterinaria Vital en Villeta"
+      directionsHref={content.areas.directionsHref}
+    />
+
+    <Faq {...content.faq} />
+
+    <RiskReversal {...content.riskReversal} />
+
+    <FinalCta
+      eyebrow="Urgencias 24h en Villeta"
+      headline={content.finalCta.headline}
+      sub={content.finalCta.sub}
+      ctaLabel={content.finalCta.ctaLabel}
+      ctaHref="#agendar"
+      phoneDisplay={nap.phonePrimaryDisplay}
+      phoneHref={nap.phonePrimaryHref}
+      whatsappHref={nap.whatsappHref}
+      bullets={content.finalCta.bullets}
+    />
+  </main>
+
+  <Footer
+    brandTop={nap.brandTop}
+    brandSub={nap.brandSub}
+    address={nap.address}
+    phonePrimaryDisplay={nap.phonePrimaryDisplay}
+    phonePrimaryHref={nap.phonePrimaryHref}
+    phoneSecondaryDisplay={nap.phoneSecondaryDisplay}
+    phoneSecondaryHref={nap.phoneSecondaryHref}
+    whatsappHref={nap.whatsappHref}
+    instagram={nap.instagram}
+    hours={nap.hoursShort}
+    links={content.footerLinks}
+    legal={content.legalLinks}
+    year={new Date().getFullYear()}
+  />
+
+  <FloatingCta
+    phoneHref={nap.phonePrimaryHref}
+    phoneDisplay={nap.phonePrimaryDisplay}
+    ctaHref="#agendar"
+    ctaLabel={content.hero.ctaLabel}
+    whatsappHref={nap.whatsappHref}
+  />
+</BaseLayout>

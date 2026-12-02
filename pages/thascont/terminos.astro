@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../src/layouts/BaseLayout.astro';
+import * as content from './content';
+
+const nap = content.nap;
+const site = Astro.site?.origin ?? 'https://thascont.pages.dev';
+---
+
+<BaseLayout
+  title="Términos y condiciones | THASCONT Villeta"
+  description="Condiciones de uso del sitio de THASCONT y alcance de los servicios contables, tributarios y de auditoría forense ofrecidos en Villeta."
+  canonical={new URL('/terminos/', site).href}
+  siteName="THASCONT · Contadores públicos"
+  theme="thascont"
+  themeColor="#0F8A2F"
+  faviconHref="/thascont/logo-fondo-transparente.png"
+  storageKey="thascont:cookies"
+>
+  <main id="contenido" class="section">
+    <div class="wrap max-w-[680px]">
+      <p class="eyebrow">Legal</p>
+      <h1 class="mt-2 text-4xl font-semibold text-ink">Términos y condiciones</h1>
+      <p class="mt-4 text-base text-ink-soft">
+        Última actualización: diciembre de 2026. Al usar este sitio aceptas las condiciones descritas
+        a continuación.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Información del sitio</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Este sitio presenta los servicios de {nap.brandTop}, firma contable ubicada en {nap.address}.
+        La información tiene fines informativos y no reemplaza una asesoría sobre el caso concreto.
+        Ningún contenido de esta página constituye una declaración tributaria ni una opinión firmada.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Relación profesional</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        La relación con el cliente nace con la propuesta escrita aceptada y el contrato firmado. Los
+        honorarios, el alcance y las fechas se acuerdan por escrito antes de comenzar. La sola
+        consulta por WhatsApp, correo o teléfono no crea una relación profesional.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Responsabilidad</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        El trabajo se realiza con sujeción a las normas contables y tributarias vigentes y a las
+        responsabilidades propias de la tarjeta profesional del contador público. La firma no responde
+        por sanciones derivadas de información incompleta o inexacta entregada por el cliente, ni por
+        hechos ocultos que no fueron puestos en conocimiento del contador.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Plazos y entregables</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Los entregables y las fechas dependen de que el cliente entregue la documentación en los
+        plazos acordados. Cuando la información llega tarde, se informa el riesgo y se deja constancia
+        por escrito.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Propiedad del contenido</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Los textos, el logo y los materiales de este sitio pertenecen a {nap.brandTop}. No se autoriza
+        su reproducción sin permiso escrito.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Contacto</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Para cualquier duda sobre estas condiciones escribe a {nap.email} o llama al
+        {nap.phonePrimaryDisplay}.
+      </p>
+
+      <p class="mt-8 text-base">
+        <a href="/" class="font-semibold text-brand-hover underline">Volver al inicio</a>
+      </p>
+    </div>
+  </main>
+</BaseLayout>

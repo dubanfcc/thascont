@@ -1,0 +1,89 @@
+---
+/**
+ * Cinta del calendario — sección que sigue a la portada.
+ *
+ * Las palabras son los frentes que really se atienden. Se repiten dos veces
+ * para que el desplazamiento sea continuo; la segunda copia es decorativa
+ * y queda fuera del árbol de accesibilidad.
+ */
+interface Props {
+  words: string[];
+}
+
+const { words } = Astro.props;
+---
+
+<section class="ribbon" aria-label="Frentes que atendemos">
+  <div class="ribbon__track">
+    {
+      [0, 1].map((copy) => (
+        <div class="ribbon__group" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {words.map((word, i) => (
+            <>
+              <span class={i % 2 === 0 ? 'ribbon__word' : 'ribbon__word ribbon__word--line'}>
+                {word}
+              </span>
+              <svg class="ribbon__mark" viewBox="0 0 34 12" aria-hidden="true">
+                <path d="M2 10C6 3 20 0 32 1 20 3 8 6 2 10Z" fill="#5FD37B" />
+              </svg>
+            </>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .ribbon {
+    overflow: hidden;
+    background: #0a1e12;
+    color: #f4f8f5;
+    padding-block: 0.75rem;
+  }
+
+  .ribbon__track {
+    display: flex;
+    width: max-content;
+    animation: slide 38s linear infinite;
+  }
+
+  .ribbon__group {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 1.625rem;
+    padding-right: 1.625rem;
+  }
+
+  .ribbon__word {
+    font-variation-settings: 'wdth' 78, 'wght' 700;
+    text-transform: uppercase;
+    font-size: clamp(1rem, 2.4vw, 1.75rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .ribbon__word--line {
+    color: transparent;
+    -webkit-text-stroke: 1.2px rgba(244, 248, 245, 0.58);
+  }
+
+  .ribbon__mark {
+    width: 2.125rem;
+    height: 0.75rem;
+    flex: none;
+  }
+
+  @keyframes slide {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ribbon__track {
+      animation: none;
+    }
+  }
+</style>

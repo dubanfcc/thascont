@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../src/layouts/BaseLayout.astro';
+import * as content from './content';
+
+const nap = content.nap;
+const site = Astro.site?.origin ?? 'https://thascont.pages.dev';
+---
+
+<BaseLayout
+  title="Política de privacidad | THASCONT Villeta"
+  description="Cómo tratamos los datos personales que recibimos por WhatsApp, correo o teléfono en THASCONT, conforme a la Ley 1581 de 2012 de Colombia."
+  canonical={new URL('/privacidad/', site).href}
+  siteName="THASCONT · Contadores públicos"
+  theme="thascont"
+  themeColor="#0F8A2F"
+  faviconHref="/thascont/logo-fondo-transparente.png"
+  storageKey="thascont:cookies"
+>
+  <main id="contenido" class="section">
+    <div class="wrap max-w-[680px]">
+      <p class="eyebrow">Legal</p>
+      <h1 class="mt-2 text-4xl font-semibold text-ink">Política de privacidad</h1>
+      <p class="mt-4 text-base text-ink-soft">
+        Última actualización: diciembre de 2026. Aplica a este sitio y a los canales de contacto
+        publicados por {nap.brandTop}.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Quién trata tus datos</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        {nap.brandTop}, representada por {nap.owner}, con dirección {nap.address} y teléfono
+        {nap.phonePrimaryDisplay}. Es la responsable del tratamiento de los datos que recibimos por
+        este sitio, por WhatsApp, por correo electrónico o en la oficina.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Qué datos recogemos</h2>
+      <ul class="mt-2 flex flex-col gap-2 text-base text-ink-soft">
+        <li>Nombre de contacto y nombre de la empresa, si lo proporcionas.</li>
+        <li>Número de teléfono y correo electrónico.</li>
+        <li>Información contable y tributaria necesaria para prestar el servicio contratado.</li>
+        <li>Datos técnicos de navegación anónimos, propios del hosting del sitio.</li>
+      </ul>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Para qué los usamos</h2>
+      <ul class="mt-2 flex flex-col gap-2 text-base text-ink-soft">
+        <li>Responder una solicitud de diagnóstico o de cotización.</li>
+        <li>Ejecutar el contrato de contabilidad, impuestos, nómina o revisoría fiscal.</li>
+        <li>Cumplir obligaciones legales, contables y tributarias propias de la relación.</li>
+      </ul>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Con quién se comparten</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        La información se usa dentro de la firma y, cuando la ley lo exige, se presenta ante la DIAN,
+        entidades de seguridad social o autoridades judiciales. El mapa del sitio se muestra con el
+        servicio de Google Maps, que puede instalar sus propias cookies. No vendemos ni cedemos tus
+        datos con fines publicitarios.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Tus derechos</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Puedes conocer, actualizar, rectificar y pedir la eliminación de tus datos, así como revocar
+        la autorización que nos diste. Escríbenos a {nap.email}, llama al {nap.phonePrimaryDisplay} o
+        visita la oficina en {nap.address}, y atenderemos tu solicitud.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Conservación</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Conservamos la información mientras exista la relación de servicio y después durante el
+        tiempo que exijan las normas contables y tributarias aplicables.
+      </p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-ink">Cookies</h2>
+      <p class="mt-2 text-base text-ink-soft">
+        Este sitio no usa cookies propias de seguimiento. El mapa es un servicio de terceros que
+        puede instalar cookies cuando interactúas con él. Puedes bloquearlas desde el navegador sin
+        que el resto de la página deje de funcionar.
+      </p>
+
+      <p class="mt-8 text-base">
+        <a href="/" class="font-semibold text-brand-hover underline">Volver al inicio</a>
+      </p>
+    </div>
+  </main>
+</BaseLayout>

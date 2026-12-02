@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>THASCONT · Dirección de arte</title>
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ============================================================
+         TOKENS
+         Color: identidad de THASCONT. Verde #0F8A2F, negro y tinte.
+         El oscuro es el negro de la marca llevado a verde pino.
+         La letra del botón es blanca sobre un verde 4% más oscuro
+         para que el contraste pase sin cambiar el color de marca.
+         ============================================================ */
+      :root {
+        --ink: #0a1e12;
+        --ink-2: #123020;
+        --bg: #e6f3ea;
+        --surface: #ffffff;
+        --brand: #0f8a2f;
+        --cta: #0c7d2a;
+        --cta-ink: #ffffff;
+        --brand-on-dark: #5fd37b;
+        --muted: #4a5c4e;
+        --line: rgba(10, 30, 18, 0.14);
+        --line-dark: rgba(244, 248, 245, 0.16);
+        --paper: #f4f8f5;
+
+        --font: "Archivo", system-ui, -apple-system, sans-serif;
+
+        --r-xl: 20px;
+        --r-lg: 14px;
+        --r-md: 10px;
+        --r-sm: 6px;
+
+        --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+        --ease-io: cubic-bezier(0.65, 0.05, 0.36, 1);
+        --ease-pop: cubic-bezier(0.34, 1.4, 0.64, 1);
+        --dur: 0.9s;
+
+        --gutter: clamp(16px, 4vw, 48px);
+        --maxw: 1120px;
+        --section-y: clamp(48px, 7vw, 96px);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font);
+        font-variation-settings: "wdth" 100, "wght" 400;
+        font-size: clamp(1rem, 0.97rem + 0.15vw, 1.125rem);
+        line-height: 1.55;
+        text-wrap: pretty;
+        overflow-x: clip;
+      }
+
+      h1,
+      h2,
+      h3 {
+        text-wrap: balance;
+        margin: 0;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      /* ---------- Tipografía: una familia, dos voces ---------- */
+      .display {
+        font-variation-settings: "wdth" 76, "wght" 700;
+        text-transform: uppercase;
+        line-height: 0.92;
+        letter-spacing: -0.005em;
+        font-size: clamp(2.4rem, 7.4vw, 5.6rem);
+      }
+
+      .h2 {
+        font-variation-settings: "wdth" 82, "wght" 700;
+        text-transform: uppercase;
+        line-height: 0.98;
+        letter-spacing: 0.002em;
+        font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      }
+
+      .h3 {
+        font-variation-settings: "wdth" 92, "wght" 650;
+        line-height: 1.15;
+        font-size: clamp(1.1rem, 1.5vw, 1.375rem);
+      }
+
+      .eyebrow {
+        font-variation-settings: "wdth" 96, "wght" 600;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 0.75rem;
+        color: var(--brand);
+      }
+
+      .lead {
+        color: var(--muted);
+        max-width: 62ch;
+      }
+
+      /* ---------- Estructura ---------- */
+      .wrap {
+        width: 100%;
+        max-width: var(--maxw);
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+      }
+
+      .section {
+        padding-block: var(--section-y);
+      }
+
+      .section--light {
+        background: var(--bg);
+      }
+
+      .section--paper {
+        background: var(--paper);
+      }
+
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px 24px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 40px;
+      }
+
+      .head__note {
+        color: var(--muted);
+        font-size: 0.9375rem;
+        max-width: 46ch;
+      }
+
+      /* ---------- Botones ---------- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 20px;
+        border: 0;
+        border-radius: var(--r-md);
+        background: var(--cta);
+        color: var(--cta-ink);
+        font-family: inherit;
+        font-variation-settings: "wdth" 96, "wght" 650;
+        font-size: 1rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background 240ms var(--ease),
+          transform 240ms var(--ease),
+          box-shadow 240ms var(--ease);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14) inset;
+      }
+
+      .btn:hover {
+        background: var(--brand);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px -12px rgba(12, 125, 42, 0.9);
+      }
+
+      .btn:active {
+        transform: translateY(0) scale(0.985);
+      }
+
+      .btn:focus-visible {
+        outline: 3px solid var(--brand-on-dark);
+        outline-offset: 3px;
+      }
+
+      .btn--ghost {
+        background: transparent;
+        color: var(--paper);
+        border: 1px solid var(--line-dark);
+        box-shadow: none;
+      }
+
+      .btn--ghost:hover {
+        background: rgba(244, 248, 245, 0.08);
+        border-color: rgba(244, 248, 245, 0.5);
+        box-shadow: none;
+      }
+
+      .btn--sm {
+        padding: 9px 14px;
+        font-size: 0.875rem;
+      }
+
+      /* ============================================================
+         PORTADA
+         ============================================================ */
+      .hero {
+        position: relative;
+        background: var(--ink);
+        color: var(--paper);
+        overflow: clip;
+        padding-block: clamp(28px, 4vw, 44px) clamp(40px, 6vw, 72px);
+      }
+
+      /* --- Fondo de la portada ------------------------------------------
+         La foto va a sangre. Si el archivo no existe todavía, queda el
+         resplandor verde de respaldo: la portada no se ve rota. */
+
+      .hero__media {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-color: var(--ink);
+        background-image:
+          radial-gradient(110% 80% at 76% 34%, rgba(15, 138, 47, 0.26) 0%, rgba(10, 30, 18, 0) 62%),
+          linear-gradient(
+            116deg,
+            rgba(10, 30, 18, 0) 40%,
+            rgba(95, 211, 123, 0.16) 51%,
+            rgba(10, 30, 18, 0) 63%
+          ),
+          url("public/thascont/hero-cierre.jpg");
+        background-size: cover, cover, cover;
+        /* 100 % en vertical alinea el pie de la foto con el pie de la
+           portada: así las gafas entran completas y no cortadas. */
+        background-position: center, center, 72% 100%;
+        background-repeat: no-repeat;
+      }
+
+      /* Velo: opaco donde va el titular, abierto donde está el objeto.
+         El tramo 30 %–86 % es el que deja leer el borde del portátil y las
+         gafas; si se sube, la foto se vuelve una mancha verde. */
+      .hero__scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(10, 30, 18, 0.95) 0%,
+            rgba(10, 30, 18, 0.9) 28%,
+            rgba(10, 30, 18, 0.66) 46%,
+            rgba(10, 30, 18, 0.32) 62%,
+            rgba(10, 30, 18, 0.1) 80%,
+            rgba(10, 30, 18, 0.36) 100%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(10, 30, 18, 0.62) 0%,
+            rgba(10, 30, 18, 0) 26%,
+            rgba(10, 30, 18, 0) 66%,
+            rgba(10, 30, 18, 0.2) 86%,
+            rgba(10, 30, 18, 0.7) 100%
+          );
+      }
+
+      .hero > .wrap {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* En el celular la foto queda detrás de todo el texto: se cierra el velo. */
+      @media (max-width: 720px) {
+        .hero__media {
+          /* La vertical tapa a la horizontal; si faltara, la capa no pinta
+             y se ve la horizontal. */
+          background-image:
+            radial-gradient(110% 70% at 68% 16%, rgba(15, 138, 47, 0.2) 0%, rgba(10, 30, 18, 0) 62%),
+            linear-gradient(
+              116deg,
+              rgba(10, 30, 18, 0) 38%,
+              rgba(95, 211, 123, 0.12) 50%,
+              rgba(10, 30, 18, 0) 62%
+            ),
+            url("public/thascont/hero-cierre-m.jpg"),
+            url("public/thascont/hero-cierre.jpg");
+          background-size: cover, cover, cover, cover;
+          background-position: center, center, 60% 50%, 74% 48%;
+        }
+
+        .hero__scrim {
+          background:
+            linear-gradient(
+              180deg,
+              rgba(10, 30, 18, 0.8) 0%,
+              rgba(10, 30, 18, 0.62) 34%,
+              rgba(10, 30, 18, 0.86) 100%
+            );
+        }
+      }
+
+      @media (min-width: 900px) {
+        .hero {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          /* Con la foto de fondo, cuanto más alta la portada menos recorte
+             vertical y más se ve el objeto. */
+          min-height: 96svh;
+        }
+
+        .hero > .wrap {
+          width: 100%;
+        }
+      }
+
+      .hero__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: clamp(28px, 5vw, 56px);
+      }
+
+      .hero__brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .hero__brand img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+      }
+
+      .hero__brand span {
+        font-variation-settings: "wdth" 100, "wght" 700;
+        letter-spacing: 0.2em;
+        font-size: 0.9375rem;
+      }
+
+      .hero__stamp {
+        font-variation-settings: "wdth" 96, "wght" 500;
+        font-size: 0.6875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: rgba(244, 248, 245, 0.55);
+        text-align: right;
+        line-height: 1.4;
+      }
+
+      .hero__lower {
+        margin-top: clamp(24px, 3vw, 40px);
+      }
+
+      .hero__copy {
+        max-width: 620px;
+      }
+
+      .hero__eyebrow {
+        font-variation-settings: "wdth" 96, "wght" 600;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 0.75rem;
+        color: var(--brand-on-dark);
+        margin-bottom: 18px;
+      }
+
+      .hero__title {
+        color: var(--paper);
+        font-size: clamp(2.1rem, 6vw, 5rem);
+        max-width: 100%;
+        margin-top: 6px;
+      }
+
+      .hero__title em {
+        font-style: normal;
+        color: var(--brand-on-dark);
+        white-space: nowrap;
+      }
+
+      .only-m {
+        display: none;
+      }
+
+      @media (max-width: 720px) {
+        .only-m {
+          display: inline;
+        }
+      }
+
+      .hero__sub {
+        margin-top: 0;
+        max-width: 52ch;
+        color: rgba(244, 248, 245, 0.88);
+        font-size: clamp(1rem, 1.1vw, 1.0625rem);
+        /* El párrafo cruza el borde del portátil, que es la zona más clara
+           de la foto. La sombra no decora: es lo que sostiene la lectura. */
+        text-shadow: 0 1px 14px rgba(10, 30, 18, 0.85);
+      }
+
+      .hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 28px;
+      }
+
+      .hero__proof {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+        margin: 26px 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.875rem;
+        font-variation-settings: "wdth" 96, "wght" 600;
+        color: rgba(244, 248, 245, 0.9);
+      }
+
+      .hero__proof li {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .hero__proof li::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--brand-on-dark);
+        flex: none;
+      }
+
+      /* Va después de las reglas base a propósito: si se declara arriba, la
+         cascada lo pisa y el ajuste no se aplica. */
+      @media (max-width: 720px) {
+        /* Dos botones de ancho distinto se leen como un error de maquetación:
+           a lo ancho, la jerarquía la marca el color, no el tamaño. */
+        .hero__actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .hero__actions .btn {
+          justify-content: center;
+        }
+
+        /* Tres logros en dos columnas dejan uno huérfano. */
+        .hero__proof {
+          flex-direction: column;
+          gap: 6px;
+        }
+      }
+
+      /* ============================================================
+         CINTA DEL CALENDARIO
+         ============================================================ */
+      .ribbon {
+        background: var(--ink);
+        color: var(--paper);
+        border-top: 1px solid var(--line-dark);
+        padding-block: 18px;
+        overflow: clip;
+      }
+
+      .ribbon__track {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        width: max-content;
+        animation: slide 38s linear infinite;
+      }
+
+      .ribbon__item {
+        font-variation-settings: "wdth" 78, "wght" 700;
+        text-transform: uppercase;
+        font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .ribbon__item--fill {
+        color: var(--paper);
+      }
+
+      .ribbon__item--line {
+        color: transparent;
+        -webkit-text-stroke: 1.2px rgba(244, 248, 245, 0.58);
+      }
+
+      .ribbon__mark {
+        width: 34px;
+        height: 12px;
+        flex: none;
+      }
+
+      @keyframes slide {
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+        to {
+          transform: translate3d(-50%, 0, 0);
+        }
+      }
+
+      /* ============================================================
+         PALETA
+         ============================================================ */
+      .swatches {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: 1fr;
+      }
+
+      @media (min-width: 560px) {
+        .swatches {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 980px) {
+        .swatches {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .swatch {
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        background: var(--surface);
+      }
+
+      /* A 76 px la muestra se leía como una barra, no como un color. */
+      .swatch__chip {
+        height: clamp(88px, 8vw, 116px);
+      }
+
+      /* Una muestra casi del color del fondo necesita borde para distinguirse. */
+      .swatch__chip--edge {
+        box-shadow: inset 0 0 0 1px rgba(10, 30, 18, 0.22);
+      }
+
+      .swatch__body {
+        padding: 12px 14px 16px;
+      }
+
+      .swatch__name {
+        font-variation-settings: "wdth" 96, "wght" 650;
+        font-size: 0.9375rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: baseline;
+      }
+
+      .swatch__hex {
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+
+      .swatch__role {
+        margin-top: 6px;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      /* ============================================================
+         LETRAS
+         ============================================================ */
+      .type-stack {
+        display: grid;
+        gap: 32px;
+      }
+
+      .type-row {
+        display: grid;
+        gap: 14px;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      @media (min-width: 760px) {
+        .type-row {
+          grid-template-columns: 150px minmax(0, 1fr);
+          gap: 32px;
+          align-items: start;
+        }
+      }
+
+      .type-row:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .type-row__label {
+        font-variation-settings: "wdth" 96, "wght" 600;
+        font-size: 0.6875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+      }
+
+      .type-row__sample {
+        min-width: 0;
+      }
+
+      /* ============================================================
+         ELEMENTOS
+         ============================================================ */
+      .elements {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 1fr;
+      }
+
+      @media (min-width: 640px) {
+        .elements {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .element {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .element__stage {
+        display: grid;
+        place-items: center;
+        min-height: 176px;
+        padding: 20px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .element__stage--dark {
+        background: var(--ink);
+        border-bottom-color: rgba(255, 255, 255, 0.1);
+      }
+
+      /* La pastilla se demuestra a sangre: metida en un marco con relleno no
+         se entiende, porque el recurso consiste justamente en salirse. */
+      .element__stage--bleed {
+        position: relative;
+        padding: 0;
+      }
+
+      .element__stage--bleed .pastilla {
+        position: absolute;
+        inset: 0;
+        max-width: none;
+        border-radius: 0;
+      }
+
+      .element__stage--bleed .pastilla img {
+        width: 100%;
+        height: 100%;
+      }
+
+      .element__body {
+        padding: 14px 16px 18px;
+      }
+
+      .element__title {
+        font-variation-settings: "wdth" 96, "wght" 650;
+        font-size: 1rem;
+      }
+
+      .element__note {
+        margin-top: 5px;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      /* A 260 px el arco flotaba en el centro del escenario y parecía un
+         adorno suelto. Ocupa el ancho completo de la tarjeta. */
+      .sweep {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .anillo {
+        width: 148px;
+        height: 148px;
+      }
+
+      .pastilla {
+        position: relative;
+        width: 100%;
+        max-width: 280px;
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        background: var(--ink);
+      }
+
+      .pastilla img {
+        width: 100%;
+        height: 168px;
+        object-fit: cover;
+        object-position: center 42%;
+        filter: saturate(0.9) contrast(1.02);
+      }
+
+      .pastilla__label {
+        position: absolute;
+        left: 10px;
+        right: 34%;
+        bottom: 10px;
+        background: rgba(10, 30, 18, 0.94);
+        color: var(--paper);
+        border-radius: var(--r-md);
+        padding: 10px 12px;
+        font-variation-settings: "wdth" 92, "wght" 650;
+        font-size: 0.8125rem;
+        line-height: 1.25;
+      }
+
+      .regla {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .regla line,
+      .regla path {
+        stroke: var(--brand);
+        stroke-width: 1.4;
+        fill: none;
+      }
+
+      .regla line.faint {
+        stroke: rgba(10, 30, 18, 0.18);
+        stroke-dasharray: 3 5;
+      }
+
+      /* ============================================================
+         BOTÓN Y TARJETA
+         ============================================================ */
+      .pair {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 1fr;
+      }
+
+      @media (min-width: 760px) {
+        .pair {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .panel__label {
+        font-variation-settings: "wdth" 96, "wght" 600;
+        font-size: 0.6875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        background: var(--paper);
+        padding: 18px;
+      }
+
+      .card__icon {
+        width: 38px;
+        height: 38px;
+        border-radius: var(--r-md);
+        background: rgba(15, 138, 47, 0.12);
+        display: grid;
+        place-items: center;
+        color: var(--brand);
+      }
+
+      .card__title {
+        margin-top: 12px;
+        font-variation-settings: "wdth" 96, "wght" 650;
+        font-size: 1.0625rem;
+      }
+
+      .card__body {
+        margin-top: 6px;
+        font-size: 0.9375rem;
+        color: var(--muted);
+      }
+
+      /* ============================================================
+         CIERRE
+         ============================================================ */
+      .foot {
+        background: var(--ink);
+        color: rgba(244, 248, 245, 0.72);
+        padding-block: var(--section-y);
+      }
+
+      .foot strong {
+        color: var(--paper);
+      }
+
+      .foot__grid {
+        display: grid;
+        gap: 24px;
+      }
+
+      @media (min-width: 760px) {
+        .foot__grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .foot ul {
+        margin: 10px 0 0;
+        padding-left: 18px;
+      }
+
+      .foot li {
+        margin-bottom: 6px;
+      }
+
+      /* Lo que todavía no puedo decidir yo: vive al pie de la hoja para que
+         la revisión no se cierre sin verlo. */
+      .pend {
+        margin-top: 44px;
+        padding-top: 26px;
+        border-top: 1px solid rgba(244, 248, 245, 0.14);
+      }
+
+      .pend__label {
+        margin: 0 0 14px;
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-variation-settings: "wdth" 92, "wght" 700;
+        color: var(--brand-on-dark);
+      }
+
+      .pend__list {
+        display: grid;
+        gap: 10px 32px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.875rem;
+        color: rgba(244, 248, 245, 0.72);
+      }
+
+      @media (min-width: 760px) {
+        .pend__list {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .pend__list li {
+        display: flex;
+        gap: 10px;
+        margin: 0;
+        line-height: 1.45;
+      }
+
+      .pend__list li::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        margin-top: 7px;
+        flex: none;
+        border-radius: 50%;
+        border: 1px solid rgba(95, 211, 123, 0.65);
+      }
+
+      .pend__list strong {
+        color: var(--paper);
+        font-variation-settings: "wdth" 96, "wght" 650;
+      }
+
+      /* ---------- Accesibilidad ---------- */
+      .skip {
+        position: absolute;
+        left: -9999px;
+      }
+
+      .skip:focus {
+        left: 12px;
+        top: 12px;
+        z-index: 50;
+        background: var(--surface);
+        color: var(--ink);
+        padding: 10px 14px;
+        border-radius: var(--r-md);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="skip" href="#paleta">Saltar a la paleta</a>
+
+    <!-- ===================== PORTADA ===================== -->
+    <header class="hero" id="portada">
+      <div class="hero__media" aria-hidden="true"></div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <div class="hero__top">
+          <div class="hero__brand">
+            <img src="public/thascont/logo-fondo-transparente.png" alt="" />
+            <span>THASCONT</span>
+          </div>
+          <p class="hero__stamp">
+            Hoja de muestra<br />
+            No se publica
+          </p>
+        </div>
+
+        <div class="hero__head">
+          <p class="hero__eyebrow" data-hero="eyebrow">Contadores públicos · Villeta y toda Colombia</p>
+
+          <h1 class="display hero__title" data-hero="title">
+            Tu empresa en regla,<br />
+            <em>sin sanciones</em><br class="only-m" /> de la DIAN
+          </h1>
+        </div>
+
+        <div class="hero__lower">
+          <div class="hero__copy">
+            <p class="hero__sub" data-hero="sub">
+              Contabilidad, impuestos, nómina y revisoría fiscal para empresas. José Ancízar Tovar
+              Herrera, contador público, con 20 años de ejercicio y más de 50 empresas atendidas.
+            </p>
+
+            <div class="hero__actions" data-hero="actions">
+              <a class="btn" href="#elementos">
+                Hablar por WhatsApp
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14 0-.31-.02-.47-.02-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"
+                  />
+                </svg>
+              </a>
+              <a class="btn btn--ghost" href="tel:+573108009407">310 8009407</a>
+            </div>
+
+            <ul class="hero__proof" data-hero="proof">
+              <li>20 años de ejercicio</li>
+              <li>Más de 50 empresas</li>
+              <li>Revisoría fiscal</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== CINTA ===================== -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon__track" data-ribbon>
+        <span class="ribbon__item ribbon__item--fill">Renta</span>
+        <svg class="ribbon__mark" viewBox="0 0 34 12" aria-hidden="true"><path d="M2 10C6 3 20 0 32 1 20 3 8 6 2 10Z" fill="#5FD37B" /></svg>
+        <span class="ribbon__item ribbon__item--line">IVA</span>
+        <svg class="ribbon__mark" viewBox="0 0 34 12" aria-hidden="true"><path d="M2 10C6 3 20 0 32 1 20 3 8 6 2 10Z" fill="#5FD37B" /></svg>
+        <span class="ribbon__item ribbon__item--fill">Retención</span>
+        <svg class="ribbon__mark" viewBox="0 0 34 12" aria-hidden="true"><path d="M2 10C6 3 20 0 32 1 20 3 8 6 2 10Z" fill="#5FD37B" /></svg>
+        <span class="ribbon__item ribbon__item--line">Nómina</span>
+        <svg class="ribbon__mark" viewBox="0 0 34 12" aria-hidden="true"><path d="M2 10C6 3 20 0 32 1 20 3 8 6 2 10Z" fill="#5FD37B" /></svg>
+        <span class="ribbon__item ribbon__item--fill">ICA</span>
+        <svg class="ribbon__mark" viewBox="0 0 34 12" aria-hidden="true"><path d="M2 10C6 3 20 0 32 1 20 3 8 6 2 10Z" fill="#5FD37B" /></svg>
+        <span class="ribbon__item ribbon__item--line">PILA</span>
+        <svg class="ribbon__mark" viewBox="0 0 34 12" aria-hidden="true"><path d="M2 10C6 3 20 0 32 1 20 3 8 6 2 10Z" fill="#5FD37B" /></svg>
+
+        <span class="ribbon__item ribbon__item--fill">Renta</span>
+        <svg class="ribbon__mark" viewBox="0 0 34 12" aria-hidden="true"><path d="M2 10C6 3 20 0 32 1 20 3 8 6 2 10Z" fill="#5FD37B" /></svg>
+        <span class="ribbon__item ribbon__item--line">IVA</span>
+        <svg class="ribbon__mark" viewBox="0 0 34 12" aria-hidden="true"><path d="M2 10C6 3 20 0 32 1 20 3 8 6 2 10Z" fill="#5FD37B" /></svg>
+        <span class="ribbon__item ribbon__item--fill">Retención</span>
+        <svg class="ribbon__mark" viewBox="0 0 34 12" aria-hidden="true"><path d="M2 10C6 3 20 0 32 1 20 3 8 6 2 10Z" fill="#5FD37B" /></svg>
+        <span class="ribbon__item ribbon__item--line">Nómina</span>
+        <svg class="ribbon__mark" viewBox="0 0 34 12" aria-hidden="true"><path d="M2 10C6 3 20 0 32 1 20 3 8 6 2 10Z" fill="#5FD37B" /></svg>
+        <span class="ribbon__item ribbon__item--fill">ICA</span>
+        <svg class="ribbon__mark" viewBox="0 0 34 12" aria-hidden="true"><path d="M2 10C6 3 20 0 32 1 20 3 8 6 2 10Z" fill="#5FD37B" /></svg>
+        <span class="ribbon__item ribbon__item--line">PILA</span>
+        <svg class="ribbon__mark" viewBox="0 0 34 12" aria-hidden="true"><path d="M2 10C6 3 20 0 32 1 20 3 8 6 2 10Z" fill="#5FD37B" /></svg>
+      </div>
+    </div>
+
+    <!-- ===================== PALETA ===================== -->
+    <section class="section section--light" id="paleta">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="h2">La paleta</h2>
+          <p class="head__note">
+            Son tus colores. El verde de la marca manda en los botones y en las secciones oscuras.
+            El tinte es el fondo de todo lo demás, no el blanco.
+          </p>
+        </div>
+
+        <div class="swatches">
+          <article class="swatch">
+            <div class="swatch__chip" style="background: #0f8a2f"></div>
+            <div class="swatch__body">
+              <p class="swatch__name">Verde THASCONT <span class="swatch__hex">#0F8A2F</span></p>
+              <p class="swatch__role">El de tu logo. Va en los títulos pequeños, en los enlaces y en las marcas de verificación.</p>
+            </div>
+          </article>
+
+          <article class="swatch">
+            <div class="swatch__chip" style="background: #0a1e12"></div>
+            <div class="swatch__body">
+              <p class="swatch__name">Verde pino <span class="swatch__hex">#0A1E12</span></p>
+              <p class="swatch__role">Tu negro, llevado a verde profundo. Es el fondo de la portada y del pie.</p>
+            </div>
+          </article>
+
+          <article class="swatch">
+            <div class="swatch__chip swatch__chip--edge" style="background: #e6f3ea"></div>
+            <div class="swatch__body">
+              <p class="swatch__name">Tinte <span class="swatch__hex">#E6F3EA</span></p>
+              <p class="swatch__role">El fondo del sitio. Un blanco verdoso que se ve más cuidado que el blanco puro.</p>
+            </div>
+          </article>
+
+          <article class="swatch">
+            <div class="swatch__chip" style="background: #0c7d2a"></div>
+            <div class="swatch__body">
+              <p class="swatch__name">Verde de botón <span class="swatch__hex">#0C7D2A</span></p>
+              <p class="swatch__role">Casi el mismo verde, un punto más oscuro, para que la letra blanca se lea bien.</p>
+            </div>
+          </article>
+
+          <article class="swatch">
+            <div class="swatch__chip" style="background: #5fd37b"></div>
+            <div class="swatch__body">
+              <p class="swatch__name">Verde claro <span class="swatch__hex">#5FD37B</span></p>
+              <p class="swatch__role">Solo sobre fondo oscuro. Es el verde que sí se lee encima del verde pino.</p>
+            </div>
+          </article>
+
+          <article class="swatch">
+            <div class="swatch__chip swatch__chip--edge" style="background: #ffffff"></div>
+            <div class="swatch__body">
+              <p class="swatch__name">Blanco <span class="swatch__hex">#FFFFFF</span></p>
+              <p class="swatch__role">Solo en tarjetas y formularios, para separarlos del tinte.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LETRAS ===================== -->
+    <section class="section section--paper" id="letras">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="h2">Las letras</h2>
+          <p class="head__note">
+            Una sola familia, Archivo, con dos voces: ancha y apretada para los títulos, normal para
+            leer. Los títulos van en mayúsculas; el texto nunca.
+          </p>
+        </div>
+
+        <div class="type-stack">
+          <div class="type-row">
+            <p class="type-row__label">Titular</p>
+            <div class="type-row__sample">
+              <p class="display">La contabilidad atrasada se paga dos veces</p>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <p class="type-row__label">Título de sección</p>
+            <div class="type-row__sample">
+              <h3 class="h2">Ocho frentes cubiertos por la misma firma</h3>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <p class="type-row__label">Subtítulo</p>
+            <div class="type-row__sample">
+              <p class="h3">Un contador que firma lo que entrega</p>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <p class="type-row__label">Texto</p>
+            <div class="type-row__sample">
+              <p class="lead">
+                Registro mensual, conciliaciones bancarias y estados financieros bajo NIIF para
+                pymes. Cada cifra va con su soporte y sus papeles de trabajo, para que responderle a
+                un socio o a un banco tome minutos y no semanas.
+              </p>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <p class="type-row__label">Etiqueta</p>
+            <div class="type-row__sample">
+              <p class="eyebrow">Revisoría fiscal · Gerencia tributaria</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ELEMENTOS ===================== -->
+    <section class="section section--light" id="elementos">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="h2">Los elementos propios</h2>
+          <p class="head__note">
+            Cuatro recursos que salen de tu logo y se repiten en todo el sitio. Pocos y repetidos,
+            no uno distinto por sección.
+          </p>
+        </div>
+
+        <div class="elements">
+          <article class="element">
+            <div class="element__stage">
+              <svg class="sweep" viewBox="0 0 340 70" aria-hidden="true">
+                <path
+                  d="M6 62C46 20 186 2 336 10 206 26 84 44 6 62Z"
+                  fill="#0F8A2F"
+                />
+                <path d="M28 56C74 26 178 12 300 15 196 30 96 44 28 56Z" fill="#0A1E12" />
+              </svg>
+            </div>
+            <div class="element__body">
+              <p class="element__title">El arco que se abre</p>
+              <p class="element__note">
+                Las dos medialunas de tu símbolo, una verde y una negra. Separa secciones y dibuja la
+                entrada de la portada.
+              </p>
+            </div>
+          </article>
+
+          <article class="element">
+            <div class="element__stage element__stage--dark">
+              <svg class="anillo" viewBox="0 0 120 120" role="img" aria-label="Anillo de verificación de THASCONT">
+                <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(244,248,245,0.15)" stroke-width="2" />
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="46"
+                  fill="none"
+                  stroke="#5FD37B"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-dasharray="289"
+                  stroke-dashoffset="64"
+                  transform="rotate(-90 60 60)"
+                />
+                <path
+                  d="M50 60l7 7 14-16"
+                  fill="none"
+                  stroke="#5FD37B"
+                  stroke-width="3.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <text
+                  x="60"
+                  y="84"
+                  text-anchor="middle"
+                  fill="rgba(244,248,245,0.5)"
+                  font-size="7"
+                  letter-spacing="1.5"
+                  font-family="Archivo, sans-serif"
+                  font-weight="600"
+                >
+                  THASCONT
+                </text>
+              </svg>
+            </div>
+            <div class="element__body">
+              <p class="element__title">El anillo de verificación</p>
+              <p class="element__note">
+                El círculo se completa cuando el mes queda revisado. Va junto a la firma del
+                contador, en las cifras y en el pie de página.
+              </p>
+            </div>
+          </article>
+
+          <article class="element">
+            <div class="element__stage">
+              <svg class="regla" viewBox="0 0 280 92" aria-hidden="true">
+                <line class="faint" x1="0" y1="10" x2="280" y2="10" />
+                <line class="faint" x1="0" y1="40" x2="280" y2="40" />
+                <line class="faint" x1="0" y1="70" x2="280" y2="70" />
+                <line x1="0" y1="90" x2="280" y2="90" />
+                <path d="M10 20l6 6 11-12" />
+                <path d="M10 50l6 6 11-12" />
+                <path d="M10 80l6 6 11-12" />
+              </svg>
+            </div>
+            <div class="element__body">
+              <p class="element__title">La regla y la marca</p>
+              <p class="element__note">
+                La línea de la tabla con la verificación encima. Es el gesto que se repite en cada
+                lista y en cada cifra del sitio.
+              </p>
+            </div>
+          </article>
+
+          <article class="element">
+            <div class="element__stage element__stage--dark element__stage--bleed">
+              <div class="pastilla">
+                <img
+                  src="public/thascont/team.jpg_b5548693.jpg"
+                  alt="El equipo de THASCONT en la oficina de Villeta"
+                />
+                <p class="pastilla__label">El equipo detrás de los números</p>
+              </div>
+            </div>
+            <div class="element__body">
+              <p class="element__title">La pastilla sobre la foto</p>
+              <p class="element__note">
+                Un bloque oscuro con el texto encima de la foto, que se sale por el borde. Así el
+                titular siempre se lee, aunque la foto sea clara.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BOTÓN Y TARJETA ===================== -->
+    <section class="section section--paper" id="piezas">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="h2">El botón y la tarjeta</h2>
+          <p class="head__note">
+            El botón lleva letra blanca sobre el verde oscurecido para que se lea bien. Al pasar el
+            mouse se aclara y sube un poco; al tocarlo se hunde.
+          </p>
+        </div>
+
+        <div class="pair">
+          <div class="panel">
+            <p class="panel__label">Botón principal</p>
+            <a class="btn" href="#piezas">
+              Escribir por WhatsApp
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14 0-.31-.02-.47-.02-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"
+                />
+              </svg>
+            </a>
+            <p class="lead" style="font-size: 0.875rem">
+              Pasa el mouse por encima y tócalo para ver los tres estados.
+            </p>
+          </div>
+
+          <div class="panel">
+            <p class="panel__label">Tarjeta de servicio</p>
+            <article class="card">
+              <div class="card__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M3 9h18" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M7.5 13.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3 class="card__title">Cierre mensual sin atrasos</h3>
+              <p class="card__body">
+                Estados financieros dentro de los primeros días del mes, no en marzo del año
+                siguiente.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CIERRE ===================== -->
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot__grid">
+          <div>
+            <h2 class="h2" style="color: var(--paper)">Lo que sigue</h2>
+            <p style="margin-top: 14px">
+              Si esta hoja se siente como tu marca, construyo la landing completa con este sistema.
+              Si algo no cuadra, se cambia aquí y no después de haber armado quince secciones.
+            </p>
+          </div>
+          <div>
+            <p><strong>Lo que decidí por ti</strong></p>
+            <ul>
+              <li>El verde pino como fondo oscuro, en lugar del negro puro de tu logo.</li>
+              <li>Archivo en vez de Poppins: trae la letra ancha y apretada para los títulos.</li>
+              <li>El botón un punto más oscuro que tu verde, para que la letra blanca se lea.</li>
+              <li>Los títulos en mayúsculas y el texto en caja normal.</li>
+              <li>La portada lleva una foto de fondo, oscurecida en la mitad izquierda para que el titular se lea.</li>
+              <li>Nada de tablas de mentira en la portada: los comprobantes inventados se fueron.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pend">
+          <p class="pend__label">Falta que confirmes</p>
+          <ul class="pend__list">
+            <li>
+              <span><strong>La foto horizontal en 2560 px.</strong> La que hay mide 1161 × 736; en
+              pantallas grandes se ve blanda.</span>
+            </li>
+            <li>
+              <span><strong>Un retrato de José Ancízar.</strong> Medio cuerpo, el muro de diplomas
+              detrás, luz de lado. La foto de la oficina que tienes hoy no aguanta el tratamiento
+              oscuro.</span>
+            </li>
+            <li>
+              <span><strong>El apellido de Yuri Fernanda.</strong> Va en la sección de equipo y no lo
+              tengo.</span>
+            </li>
+            <li>
+              <span><strong>Quién es la quinta persona de la foto de equipo.</strong> El brief habla
+              de cuatro y en la imagen salen cinco.</span>
+            </li>
+            <li>
+              <span><strong>El dominio definitivo.</strong> Hoy cae en <em>thascont.pages.dev</em>;
+              los enlaces canónicos y el correo dependen de esto.</span>
+            </li>
+            <li>
+              <span><strong>Los servicios y los precios.</strong> La landing nombra ocho frentes, pero
+              no tengo la lista cerrada ni tarifas que puedas publicar.</span>
+            </li>
+          </ul>
+        </div>
+
+        <p style="margin-top: 32px; font-size: 0.8125rem; color: rgba(244, 248, 245, 0.45)">
+          Hoja de muestra de dirección de arte · THASCONT · No se publica
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
+    <script>
+      document.documentElement.classList.add('js');
+
+      window.addEventListener('DOMContentLoaded', function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var gsapReady = typeof window.gsap !== 'undefined';
+
+        /* Lenis: scroll suave, solo si está y si no hay menos movimiento. */
+        var lenis = null;
+        if (gsapReady && typeof window.Lenis !== 'undefined' && !reduce) {
+          lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
+          var raf = function (time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          };
+          requestAnimationFrame(raf);
+        }
+
+        var heroBits = Array.prototype.slice.call(document.querySelectorAll('[data-hero]'));
+
+        /* Sin GSAP o con menos movimiento: todo en su sitio final. */
+        if (!gsapReady || reduce) return;
+
+        var tl = gsap.timeline({ defaults: { ease: 'power3.out' }, paused: true });
+
+        function reset() {
+          tl.pause();
+          tl.clear();
+
+          gsap.set(heroBits, { y: 26, opacity: 0 });
+        }
+
+        function build() {
+          tl.clear();
+
+          /* Titular, texto, botones y logros entran escalonados. */
+          tl.to(heroBits, { y: 0, opacity: 1, duration: 0.85, stagger: 0.08 }, 0.1);
+        }
+
+        reset();
+        build();
+        tl.play(0);
+      });
+    </script>
+  </body>
+</html>

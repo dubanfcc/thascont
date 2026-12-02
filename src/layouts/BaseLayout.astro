@@ -1,0 +1,170 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  schema?: Record<string, unknown>[];
+  /** Clave de paleta declarada en global.css (data-theme). */
+  theme?: string;
+  siteName?: string;
+  ogImageAlt?: string;
+  themeColor?: string;
+  /** Letra del favicon cuando el cliente no trae logo propio. */
+  faviconLetter?: string;
+  faviconColor?: string;
+  /** Ruta a un favicon real (png o svg) en public/. Tiene prioridad. */
+  faviconHref?: string;
+  /** Clave de localStorage para el aviso de cookies. */
+  storageKey?: string;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage,
+  schema = [],
+  theme,
+  siteName = 'Clinica Veterinaria Vital Villeta',
+  ogImageAlt = 'Clinica Veterinaria Vital, Villeta',
+  themeColor = '#5F7A3D',
+  faviconLetter = 'V',
+  faviconColor = '#5F7A3D',
+  faviconHref,
+  storageKey = 'vital:cookies',
+} = Astro.props;
+
+const favicon =
+  faviconHref ??
+  `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='${encodeURIComponent(faviconColor)}'/%3E%3Ctext x='32' y='45' font-family='Poppins,sans-serif' font-size='38' font-weight='600' fill='white' text-anchor='middle'%3E${encodeURIComponent(faviconLetter)}%3C/text%3E%3C/svg%3E`;
+
+const faviconType = faviconHref
+  ? faviconHref.endsWith('.svg')
+    ? 'image/svg+xml'
+    : 'image/png'
+  : 'image/svg+xml';
+---
+
+<!doctype html>
+<html lang="es-CO" data-theme={theme}>
+  <head>
+    <!-- Sin JS los .reveal deben verse: la clase se pone antes del primer pintado. -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:alt" content={ogImageAlt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    <meta name="theme-color" content={themeColor} />
+    <link rel="icon" type={faviconType} href={favicon} />
+    <link rel="apple-touch-icon" href={favicon} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {
+      theme === 'thascont' ? (
+        <link
+          href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"
+          rel="stylesheet"
+        />
+      ) : (
+        <link
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+          rel="stylesheet"
+        />
+      )
+    }
+
+    {schema.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  </head>
+  <body class="bg-cream font-sans text-ink antialiased" data-storage-key={storageKey}>
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-base focus:font-semibold focus:text-ink"
+    >
+      Saltar al contenido
+    </a>
+
+    <slot />
+
+    <script>
+      // B7/B11: revelados por IntersectionObserver, nunca scroll sin throttle.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const revealTargets = document.querySelectorAll<HTMLElement>('.reveal');
+      if (reduce) {
+        revealTargets.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: '0px 0px -64px 0px' }
+        );
+        revealTargets.forEach((el) => revealObserver.observe(el));
+      }
+
+      // B11: tagline, palabra por palabra en orden de lectura.
+      const tagline = document.querySelector<HTMLElement>('[data-tagline]');
+      if (tagline) {
+        const words = Array.from(tagline.querySelectorAll<HTMLElement>('.tagline-word'));
+        if (reduce) {
+          words.forEach((w) => w.classList.add('is-on'));
+        } else {
+          const step = 140;
+          const taglineObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                words.forEach((word, i) => {
+                  window.setTimeout(() => word.classList.add('is-on'), i * step);
+                });
+                taglineObserver.disconnect();
+              });
+            },
+            { threshold: 0.35 }
+          );
+          taglineObserver.observe(tagline);
+        }
+      }
+
+      // Aviso de cookies (persistido en localStorage).
+      const cookieBar = document.querySelector<HTMLElement>('[data-cookie-bar]');
+      const storageKey = document.body.dataset.storageKey || 'site:cookies';
+      if (cookieBar && !localStorage.getItem(storageKey)) {
+        cookieBar.hidden = false;
+        cookieBar.querySelector<HTMLButtonElement>('[data-cookie-accept]')?.addEventListener(
+          'click',
+          () => {
+            localStorage.setItem(storageKey, '1');
+            cookieBar.hidden = true;
+          }
+        );
+      }
+    </script>
+  </body>
+</html>

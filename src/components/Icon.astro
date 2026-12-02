@@ -1,0 +1,51 @@
+---
+
+/**
+ * Icono Phosphor inline (B6: Phosphor, Solar o Iconamoon, nunca Material).
+ * Lee el SVG de @phosphor-icons/core en build time y hereda currentColor.
+ */
+interface Props {
+  name: string;
+  size?: 16 | 20 | 24 | 32 | 40;
+  weight?: 'regular' | 'bold' | 'fill';
+  class?: string;
+}
+
+const { name, size = 24, weight = 'regular', class: className = '' } = Astro.props;
+
+const modules = import.meta.glob('/node_modules/@phosphor-icons/core/assets/*/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+const key = Object.keys(modules).find((path) =>
+  path.endsWith(`/assets/${weight}/${name}.svg`)
+);
+
+const svg = key ? modules[key] : '';
+
+let body = '';
+if (svg) {
+  body = svg
+    .replace(/<svg[^>]*>/, '')
+    .replace('</svg>', '')
+    .trim();
+}
+---
+
+{
+  svg ? (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 256 256"
+      width={size}
+      height={size}
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      class={className}
+      set:html={body}
+    />
+  ) : null
+}

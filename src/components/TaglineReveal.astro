@@ -1,0 +1,211 @@
+---
+/**
+ * La promesa, a escala de portada. No lleva fotografía ni tarjeta flotante:
+ * la frase es el contenido. El arco del símbolo es el único gesto gráfico
+ * y las palabras se encienden en orden de lectura (observador en BaseLayout).
+ */
+interface Commitment {
+  title: string;
+  body: string;
+}
+
+interface Props {
+  lines: string[];
+  /** Se conserva por compatibilidad con el contenido existente. */
+  icon?: string;
+  /**
+   * Compromisos que antes vivían en una sección aparte. La frase de la
+   * promesa y lo que se puede exigir son el mismo argumento: van juntos.
+   */
+  commitments?: Commitment[];
+  note?: string;
+}
+
+const { lines, commitments = [], note } = Astro.props;
+---
+
+<section class="section tagline" aria-label="Nuestra promesa">
+  <div class="wrap tagline__inner">
+    <svg class="tagline__arc" viewBox="0 0 340 70" aria-hidden="true" focusable="false">
+      <path d="M6 62C46 20 186 2 336 10 206 26 84 44 6 62Z" fill="#0F8A2F" />
+      <path d="M28 56C74 26 178 12 300 15 196 30 96 44 28 56Z" fill="#E6F3EA" />
+    </svg>
+
+    <p class="tagline__eyebrow">Nuestra promesa</p>
+
+    <div data-tagline class="tagline__text">
+      {
+        lines.map((line) => (
+          <p class="tagline__line">
+            {line.split(' ').map((word) => (
+              <>
+                <span class="tagline-word">{word}</span>{' '}
+              </>
+            ))}
+          </p>
+        ))
+      }
+    </div>
+
+    <div class="tagline__foot">
+      <span class="tagline__rule" aria-hidden="true"></span>
+      <span>THASCONT · Contadores públicos · Villeta</span>
+    </div>
+
+    {
+      commitments.length > 0 && (
+        <ul class="tagline__commitments">
+          {commitments.map((item, i) => (
+            <li class="reveal tagline__commitment">
+              <span class="tagline__num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {note && <p class="reveal tagline__note">{note}</p>}
+  </div>
+</section>
+
+<style>
+  .tagline {
+    position: relative;
+    overflow: hidden;
+    background: rgb(var(--cream));
+    padding-block: clamp(2.5rem, 9vw, 8rem);
+  }
+
+  .tagline__inner {
+    position: relative;
+  }
+
+  .tagline__arc {
+    position: absolute;
+    top: -3.5rem;
+    right: 0;
+    width: clamp(180px, 26vw, 360px);
+    height: auto;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  .tagline__eyebrow {
+    position: relative;
+    font-variation-settings: 'wdth' 96, 'wght' 650;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.75rem;
+    color: rgb(var(--brand));
+  }
+
+  .tagline__text {
+    position: relative;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    /* Ojo con ch: en Archivo condensado 1ch son ~7 px, así que 34ch era
+       una columna de 260 px y cada palabra caía sola. Mejor ancho completo. */
+    max-width: 100%;
+  }
+
+  .tagline__line {
+    font-variation-settings: 'wdth' 78, 'wght' 700;
+    text-transform: uppercase;
+    font-size: clamp(1.6rem, 4.8vw, 4rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    /* Reparte las palabras de cada línea: sin esto quedaba "LLEVADA." sola. */
+    text-wrap: balance;
+    color: rgb(var(--ink));
+  }
+
+  .tagline__foot {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    font-variation-settings: 'wdth' 96, 'wght' 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    color: rgb(var(--ink-soft));
+  }
+
+  .tagline__rule {
+    display: block;
+    width: clamp(2rem, 6vw, 4.5rem);
+    height: 1px;
+    flex: none;
+    background: rgb(var(--brand));
+  }
+
+  .tagline__commitments {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin: clamp(1.75rem, 5vw, 3.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid rgb(var(--ink) / 0.16);
+    column-gap: 1.25rem;
+  }
+
+  .tagline__commitment {
+    padding-block: 0.75rem;
+    border-top: 1px solid rgb(var(--ink) / 0.16);
+  }
+
+  .tagline__num {
+    display: block;
+    font-variation-settings: 'wdth' 84, 'wght' 700;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: rgb(var(--brand));
+  }
+
+  .tagline__commitment h3 {
+    margin-top: 0.375rem;
+    font-variation-settings: 'wdth' 84, 'wght' 700;
+    text-transform: uppercase;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    color: rgb(var(--ink));
+  }
+
+  .tagline__commitment p {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: rgb(var(--ink-soft));
+  }
+
+  .tagline__note {
+    margin-top: 1.5rem;
+    max-width: 62ch;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: rgb(var(--ink-soft));
+  }
+
+  @media (min-width: 768px) {
+    .tagline__commitments {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .tagline__arc {
+      top: -2rem;
+      right: -3rem;
+      width: 200px;
+    }
+
+    .tagline__text {
+      max-width: 100%;
+    }
+  }
+</style>

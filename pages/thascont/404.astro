@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../src/layouts/BaseLayout.astro';
+import Icon from '../../src/components/Icon.astro';
+import * as content from './content';
+
+const nap = content.nap;
+const site = Astro.site?.origin ?? 'https://thascont.pages.dev';
+---
+
+<BaseLayout
+  title="Página no encontrada | THASCONT Villeta"
+  description="Esta dirección no existe. Vuelve al inicio o escríbenos al 310 8009407. Contabilidad, impuestos y revisoría fiscal para empresas en Villeta."
+  canonical={new URL('/404', site).href}
+  siteName="THASCONT · Contadores públicos"
+  theme="thascont"
+  themeColor="#0F8A2F"
+  faviconHref="/thascont/logo-fondo-transparente.png"
+  storageKey="thascont:cookies"
+>
+  <main id="contenido" class="section">
+    <div class="wrap max-w-[680px]">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="mt-2 text-5xl font-semibold text-ink">Esta página no existe</h1>
+      <p class="mt-4 text-lg text-ink-soft">
+        Puede que el enlace esté viejo o mal escrito. Si venías buscando la firma contable, te
+        atendemos ahora mismo.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        <a href="/" class="btn-primary">
+          <Icon name="arrow-right" size={20} /> Volver al inicio
+        </a>
+        <a href={nap.phonePrimaryHref} class="btn-ghost">
+          <Icon name="phone" size={20} /> {nap.phonePrimaryDisplay}
+        </a>
+        <a href={nap.whatsappHref} target="_blank" rel="noopener" class="btn-ghost">
+          <Icon name="whatsapp-logo" size={20} /> WhatsApp
+        </a>
+      </div>
+
+      <ul class="mt-8 flex flex-col gap-2 text-base">
+        <li>
+          <a href="/#servicios" class="font-semibold text-brand-hover underline">Ver los servicios</a>
+        </li>
+        <li>
+          <a href="/#faq" class="font-semibold text-brand-hover underline">Leer las preguntas frecuentes</a>
+        </li>
+        <li>
+          <a href="/#ubicacion" class="font-semibold text-brand-hover underline">Cómo llegar a la oficina</a>
+        </li>
+      </ul>
+    </div>
+  </main>
+</BaseLayout>

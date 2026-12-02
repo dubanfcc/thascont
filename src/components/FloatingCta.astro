@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  phoneHref: string;
+  phoneDisplay: string;
+  ctaHref: string;
+  ctaLabel: string;
+  whatsappHref: string;
+}
+
+const { phoneHref, phoneDisplay, ctaHref, ctaLabel, whatsappHref } = Astro.props;
+---
+
+<!-- CTA flotante: aparece tras el hero y se oculta en la seccion de formulario -->
+<div
+  data-floating-cta
+  hidden
+  class="fixed bottom-4 left-0 right-0 z-30 px-3 md:hidden"
+>
+  <div class="flex items-center gap-2 rounded-2xl border border-ink/10 bg-white/90 p-2 shadow-lg backdrop-blur-xl">
+    <a href={ctaHref} class="btn-primary flex-1 text-sm">{ctaLabel}</a>
+    <a href={phoneHref} class="btn-ghost text-sm" aria-label={`Llamar al ${phoneDisplay}`}>
+      <Icon name="phone" size={20} />
+    </a>
+    <a
+      href={whatsappHref}
+      target="_blank"
+      rel="noopener"
+      class="btn-ghost text-sm"
+      aria-label="Escribir por WhatsApp"
+    >
+      <Icon name="whatsapp-logo" size={20} />
+    </a>
+  </div>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-floating-cta]');
+  const hero = document.getElementById('inicio');
+  // El bloque que oculta la barra puede no existir (landings sin formulario).
+  const formSection = document.getElementById('agendar');
+
+  if (bar && hero && 'IntersectionObserver' in window) {
+    let heroPassed = false;
+    let formVisible = false;
+
+    const sync = () => {
+      bar.hidden = !(heroPassed && !formVisible);
+    };
+
+    new IntersectionObserver(
+      (entries) => {
+        heroPassed = !entries[0].isIntersecting;
+        sync();
+      },
+      { threshold: 0 }
+    ).observe(hero);
+
+    if (formSection) {
+      new IntersectionObserver(
+        (entries) => {
+          formVisible = entries[0].isIntersecting;
+          sync();
+        },
+        { threshold: 0.2 }
+      ).observe(formSection);
+    }
+  }
+</script>

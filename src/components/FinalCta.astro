@@ -1,0 +1,68 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  eyebrow: string;
+  headline: string;
+  sub: string;
+  ctaLabel: string;
+  ctaHref: string;
+  phoneDisplay: string;
+  phoneHref: string;
+  whatsappHref: string;
+  bullets: string[];
+}
+
+const { eyebrow, headline, sub, ctaLabel, ctaHref, phoneDisplay, phoneHref, whatsappHref, bullets } =
+  Astro.props;
+---
+
+<section class="section bg-ink" id="cierre">
+  <div class="wrap">
+    <div class="reveal max-w-[680px]">
+      <p class="text-sm font-semibold uppercase tracking-wide text-cream/70">
+        {eyebrow}
+      </p>
+      <h2 class="mt-2 text-5xl font-semibold text-cream">{headline}</h2>
+      <p class="mt-4 text-lg text-cream/80">{sub}</p>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        <a href={ctaHref} class="btn-primary">
+          {ctaLabel}
+          <Icon name="arrow-right" size={20} />
+        </a>
+        <a
+          href={phoneHref}
+          class="btn inline-flex border border-cream/25 bg-transparent text-cream hover:border-cream/60 hover:bg-white/10"
+        >
+          <Icon name="phone" size={20} />
+          {phoneDisplay}
+        </a>
+        {
+          whatsappHref !== ctaHref && (
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener"
+              class="btn inline-flex border border-cream/25 bg-transparent text-cream hover:border-cream/60 hover:bg-white/10"
+            >
+              <Icon name="whatsapp-logo" size={20} />
+              WhatsApp
+            </a>
+          )
+        }
+      </div>
+
+      <ul class="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-cream/80">
+        {
+          bullets.map((item) => (
+            <li class="flex items-center gap-2">
+              <Icon name="check-circle" size={16} class="text-cream" />
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

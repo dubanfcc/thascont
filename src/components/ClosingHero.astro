@@ -1,0 +1,304 @@
+---
+import Icon from './Icon.astro';
+
+/**
+ * Portada de THASCONT — dirección de arte aprobada.
+ *
+ * Fotografía a sangre + velo: el titular cae sobre la zona oscura de la
+ * izquierda y el objeto (lentes y portátil) queda libre a la derecha.
+ * No hay tabla de comprobantes ni panel flotante: se retiraron porque
+ * eran datos inventados.
+ */
+interface Props {
+  eyebrow: string;
+  headlineTop: string;
+  headlineAccent: string;
+  headlineTail: string;
+  sub: string;
+  ctaLabel: string;
+  ctaHref: string;
+  phoneDisplay: string;
+  phoneHref: string;
+  proof: string[];
+}
+
+const {
+  eyebrow,
+  headlineTop,
+  headlineAccent,
+  headlineTail,
+  sub,
+  ctaLabel,
+  ctaHref,
+  phoneDisplay,
+  phoneHref,
+  proof,
+} = Astro.props;
+---
+
+<section id="inicio" class="hero">
+  <picture class="hero__media" aria-hidden="true">
+    <source
+      media="(max-width: 720px)"
+      type="image/webp"
+      srcset="/thascont/hero-cierre-m-480.webp 480w, /thascont/hero-cierre-m-768.webp 768w"
+      sizes="100vw"
+    />
+    <source
+      type="image/webp"
+      srcset="/thascont/hero-cierre-640.webp 640w, /thascont/hero-cierre-960.webp 960w, /thascont/hero-cierre-1312.webp 1312w"
+      sizes="100vw"
+    />
+    <img
+      src="/thascont/hero-cierre.jpg"
+      width="1312"
+      height="666"
+      alt=""
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <div class="wrap hero__inner">
+    <p class="hero__eyebrow">{eyebrow}</p>
+
+    <h1 class="hero__title">
+      {headlineTop}<br />
+      <span class="hero__accent">{headlineAccent}</span>{' '}<br class="only-m" />{headlineTail}
+    </h1>
+
+    <div class="hero__lower">
+      <p class="hero__sub">{sub}</p>
+
+      <div class="hero__actions">
+        <a href={ctaHref} class="btn-primary hero__cta" target="_blank" rel="noopener">
+          {ctaLabel}
+          <Icon name="whatsapp-logo" size={20} />
+        </a>
+        <a href={phoneHref} class="btn hero__phone">
+          <Icon name="phone" size={20} />
+          {phoneDisplay}
+        </a>
+      </div>
+
+      <ul class="hero__proof">
+        {
+          proof.map((item) => (
+            <li>
+              <span class="hero__dot" aria-hidden="true" />
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    /* La navegación ocupa ~70 px arriba: descontarla deja ver la cinta
+       siguiente al terminar la primera pantalla. */
+    min-height: calc(100svh - 4.5rem);
+    align-items: center;
+    overflow: hidden;
+    background: #0a1e12;
+    color: #f4f8f5;
+  }
+
+  .hero__media,
+  .hero__media img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero__media {
+    z-index: 0;
+  }
+
+  .hero__media img {
+    object-fit: cover;
+    /* 100 % horizontal conserva la patilla derecha de los lentes, que a 72 %
+       quedaba cortada por el borde del viewport. */
+    object-position: 100% 100%;
+  }
+
+  /* Velo: opaco donde va el titular, abierto donde está el objeto.
+     El tramo 30 %–86 % deja leer el portátil y las gafas. */
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(10, 30, 18, 0.95) 0%,
+        rgba(10, 30, 18, 0.9) 28%,
+        rgba(10, 30, 18, 0.66) 46%,
+        rgba(10, 30, 18, 0.32) 62%,
+        rgba(10, 30, 18, 0.1) 80%,
+        rgba(10, 30, 18, 0.36) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(10, 30, 18, 0.62) 0%,
+        rgba(10, 30, 18, 0) 26%,
+        rgba(10, 30, 18, 0) 66%,
+        rgba(10, 30, 18, 0.2) 86%,
+        rgba(10, 30, 18, 0.7) 100%
+      );
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 2;
+    /* El .wrap del proyecto no trae padding lateral (lo ponen las secciones
+       con px-5). Sin esto, en móvil el texto toca el borde. */
+    padding-inline: 1.25rem;
+    padding-block: 1.75rem 3.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .hero__inner {
+      padding-inline: 2rem;
+    }
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 1.125rem;
+    font-variation-settings: 'wdth' 96, 'wght' 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.75rem;
+    color: #5fd37b;
+  }
+
+  .hero__title {
+    max-width: 100%;
+    font-variation-settings: 'wdth' 78, 'wght' 750;
+    font-size: clamp(2.1rem, 6vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+
+  .hero__accent {
+    color: #5fd37b;
+  }
+
+  .only-m {
+    display: none;
+  }
+
+  .hero__lower {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .hero__sub {
+    max-width: 52ch;
+    color: rgba(244, 248, 245, 0.88);
+    font-size: clamp(1rem, 1.1vw, 1.0625rem);
+    line-height: 1.6;
+    text-shadow: 0 1px 14px rgba(10, 30, 18, 0.85);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-top: 1.75rem;
+  }
+
+  .hero__cta {
+    background: #0c7d2a;
+  }
+
+  .hero__cta:hover {
+    background: #0f8a2f;
+  }
+
+  .hero__phone {
+    border: 1px solid rgba(244, 248, 245, 0.3);
+    background: transparent;
+    color: #f4f8f5;
+  }
+
+  .hero__phone:hover {
+    border-color: rgba(244, 248, 245, 0.7);
+    background: rgba(244, 248, 245, 0.08);
+  }
+
+  .hero__proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.375rem;
+    margin: 1.625rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-variation-settings: 'wdth' 96, 'wght' 600;
+    font-size: 0.875rem;
+    color: rgba(244, 248, 245, 0.9);
+  }
+
+  .hero__proof li {
+    display: flex;
+    align-items: center;
+    gap: 0.4375rem;
+  }
+
+  .hero__dot {
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: #5fd37b;
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      min-height: auto;
+    }
+
+    .hero__media img {
+      object-position: 60% 50%;
+    }
+
+    .hero__scrim {
+      background: linear-gradient(
+        180deg,
+        rgba(10, 30, 18, 0.8) 0%,
+        rgba(10, 30, 18, 0.62) 34%,
+        rgba(10, 30, 18, 0.86) 100%
+      );
+    }
+
+    .only-m {
+      display: block;
+    }
+
+    .hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .hero__actions .btn {
+      justify-content: center;
+    }
+
+    .hero__proof {
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__media img {
+      transform: none;
+    }
+  }
+</style>

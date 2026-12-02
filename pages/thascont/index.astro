@@ -1,0 +1,254 @@
+﻿---
+import BaseLayout from '../../src/layouts/BaseLayout.astro';
+import Nav from '../../src/components/Nav.astro';
+import ClosingHero from '../../src/components/ClosingHero.astro';
+import ThascontRibbon from '../../src/components/ThascontRibbon.astro';
+import TaglineReveal from '../../src/components/TaglineReveal.astro';
+import ProblemSolution from '../../src/components/ProblemSolution.astro';
+import Services from '../../src/components/Services.astro';
+import HowItWorks from '../../src/components/HowItWorks.astro';
+import Founder from '../../src/components/Founder.astro';
+import TrackRecord from '../../src/components/TrackRecord.astro';
+import Areas from '../../src/components/Areas.astro';
+import Faq from '../../src/components/Faq.astro';
+import ThascontFinalCta from '../../src/components/ThascontFinalCta.astro';
+import ThascontFooter from '../../src/components/ThascontFooter.astro';
+import FloatingCta from '../../src/components/FloatingCta.astro';
+
+import ancizarOficina from './assets/ancizar.webp';
+import teamPhoto from './assets/team-nuevo.webp';
+
+import seo from './seo.json';
+import * as content from './content';
+
+const site = Astro.site?.origin ?? 'https://thascont.pages.dev';
+const canonical = new URL('/', site).href;
+const ogImage = new URL(seo.ogImage, site).href;
+
+const nap = content.nap;
+
+const members = content.teamMembers.map((member) => ({
+  name: member.name,
+  role: member.role,
+  note: member.note,
+}));
+
+const accountingService = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  '@id': `${canonical}#firma`,
+  name: 'THASCONT',
+  alternateName: 'THASCONT Contadores públicos',
+  description: seo.metaDescription,
+  url: canonical,
+  image: ogImage,
+  telephone: '+573108009407',
+  email: nap.email,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Calle 4 #8 29',
+    addressLocality: 'Villeta',
+    addressRegion: 'Cundinamarca',
+    addressCountry: 'CO',
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:00',
+      closes: '17:30',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Saturday'],
+      opens: '08:00',
+      closes: '12:30',
+    },
+  ],
+  areaServed: [
+    { '@type': 'City', name: 'Villeta' },
+    { '@type': 'AdministrativeArea', name: 'Cundinamarca' },
+    { '@type': 'Country', name: 'Colombia' },
+  ],
+  founder: {
+    '@type': 'Person',
+    name: nap.owner,
+    jobTitle: 'Contador público',
+    knowsAbout: [
+      'Revisoría fiscal',
+      'Gerencia tributaria',
+      'Auditoría forense',
+      'Contabilidad bajo NIIF',
+    ],
+  },
+  employee: content.teamMembers.map((member) => ({
+    '@type': 'Person',
+    name: member.name,
+    jobTitle: member.role,
+  })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios contables y tributarios',
+    itemListElement: content.services.items.map((item) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: item.title, description: item.body },
+    })),
+  },
+};
+
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: content.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: canonical },
+    { '@type': 'ListItem', position: 2, name: 'Contadores públicos en Villeta', item: canonical },
+  ],
+};
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.metaDescription}
+  canonical={canonical}
+  ogImage={ogImage}
+  ogImageAlt="Oficina de THASCONT en Villeta, Cundinamarca"
+  siteName="THASCONT · Contadores públicos"
+  theme="thascont"
+  themeColor="#0F8A2F"
+  faviconHref="/thascont/logo-fondo-transparente.png"
+  storageKey="thascont:cookies"
+  schema={[accountingService, faqPage, breadcrumbs]}
+>
+  <Nav
+    brandTop={nap.brandTop}
+    brandSub={nap.brandSub}
+    links={content.navLinks}
+    phoneDisplay={nap.phonePrimaryDisplay}
+    phoneHref={nap.phonePrimaryHref}
+    ctaHref={nap.whatsappHref}
+    ctaLabel="WhatsApp"
+    whatsappHref={nap.whatsappHref}
+    logoSrc="/thascont/logo-96.png"
+  />
+
+  <main id="contenido">
+    <ClosingHero
+      eyebrow={content.hero.eyebrow}
+      headlineTop={content.hero.headlineTop}
+      headlineAccent={content.hero.headlineAccent}
+      headlineTail={content.hero.headlineTail}
+      sub={content.hero.sub}
+      ctaLabel={content.hero.ctaLabel}
+      ctaHref={nap.whatsappHref}
+      phoneDisplay={nap.phonePrimaryDisplay}
+      phoneHref={nap.phonePrimaryHref}
+      proof={content.hero.proof}
+    />
+
+    <ThascontRibbon words={content.ribbon} />
+
+    <TaglineReveal
+      lines={content.taglineLines}
+      commitments={content.riskReversal.items}
+      note={content.riskReversal.note}
+    />
+
+    <ProblemSolution {...content.problemSolution} />
+
+    <Services
+      {...content.services}
+      outcomes={content.benefits.items}
+      outcomesEyebrow={content.benefits.eyebrow}
+      outcomesTitle={content.benefits.title}
+    />
+
+    <HowItWorks {...content.howItWorks} />
+
+    <Founder
+      eyebrow={content.founder.eyebrow}
+      title={content.founder.title}
+      paragraphs={content.founder.paragraphs}
+      credentials={content.founder.credentials}
+      image={ancizarOficina}
+      imageAlt="José Ancízar Tovar Herrera en su oficina de Villeta, con los diplomas al fondo"
+      signatureName={content.founder.signatureName}
+      signatureRole={content.founder.signatureRole}
+      team={content.team}
+      members={members}
+      groupImage={teamPhoto}
+      groupAlt="El equipo de THASCONT en la oficina de Villeta, con José Ancízar al centro"
+    />
+
+    <TrackRecord
+      eyebrow={content.trackRecord.eyebrow}
+      title={content.trackRecord.title}
+      intro={content.trackRecord.intro}
+      stats={content.trackRecord.stats}
+      bullets={content.trackRecord.bullets}
+    />
+
+    <Areas
+      eyebrow={content.areas.eyebrow}
+      title={content.areas.title}
+      address={nap.address}
+      hours={content.areas.hours}
+      hoursNote={content.areas.hoursNote}
+      areas={['Villeta', 'Cundinamarca']}
+      coverageNote={content.areas.coverageNote}
+      mapEmbed={content.areas.mapEmbed}
+      mapTitle={content.areas.mapTitle}
+      mapIframeTitle={content.areas.mapIframeTitle}
+      directionsHref={content.areas.directionsHref}
+    />
+
+    <Faq {...content.faq} />
+
+    <ThascontFinalCta
+      eyebrow={content.finalCta.eyebrow}
+      headline={content.finalCta.headline}
+      sub={content.finalCta.sub}
+      ctaLabel={content.finalCta.ctaLabel}
+      ctaHref={nap.whatsappHref}
+      phoneDisplay={nap.phonePrimaryDisplay}
+      phoneHref={nap.phonePrimaryHref}
+      bullets={content.finalCta.bullets}
+    />
+  </main>
+
+  <ThascontFooter
+    brandTop={nap.brandTop}
+    brandSub={nap.brandSub}
+    address={nap.address}
+    phonePrimaryDisplay={nap.phonePrimaryDisplay}
+    phonePrimaryHref={nap.phonePrimaryHref}
+    whatsappHref={nap.whatsappHref}
+    email={nap.email}
+    hours={nap.hoursShort}
+    links={content.footerLinks}
+    legal={content.legalLinks}
+    year={new Date().getFullYear()}
+    cookieNote="Usamos cookies de terceros para mostrar el mapa. Al continuar, aceptas su uso."
+  />
+
+  <FloatingCta
+    phoneHref={nap.phonePrimaryHref}
+    phoneDisplay={nap.phonePrimaryDisplay}
+    ctaHref={nap.whatsappHref}
+    ctaLabel="Escribir por WhatsApp"
+    whatsappHref={nap.whatsappHref}
+  />
+</BaseLayout>
+
+
+

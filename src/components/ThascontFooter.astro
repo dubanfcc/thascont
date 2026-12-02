@@ -1,0 +1,299 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  brandTop: string;
+  brandSub: string;
+  address: string;
+  phonePrimaryDisplay: string;
+  phonePrimaryHref: string;
+  whatsappHref: string;
+  email?: string;
+  hours: string;
+  links: { label: string; href: string }[];
+  legal: { label: string; href: string }[];
+  year: number;
+  cookieNote?: string;
+}
+
+const {
+  brandTop,
+  brandSub,
+  address,
+  phonePrimaryDisplay,
+  phonePrimaryHref,
+  whatsappHref,
+  email,
+  hours,
+  links,
+  legal,
+  year,
+  cookieNote = 'Usamos cookies de terceros para mostrar el mapa. Al continuar, aceptas su uso.',
+} = Astro.props;
+---
+
+<footer class="tf">
+  <div class="wrap">
+    <div class="tf__grid">
+      <div class="tf__brand">
+        <div class="tf__brand-row">
+          <img src="/thascont/logo-96.png" alt="" width="40" height="40" />
+          <div>
+            <strong>{brandTop}</strong>
+            <span>{brandSub}</span>
+          </div>
+        </div>
+
+        <address>
+          <span><Icon name="map-pin" size={18} /> {address}</span>
+          <span><Icon name="clock" size={18} /> {hours}</span>
+        </address>
+      </div>
+
+      <nav aria-label="Contacto">
+        <h2>Contacto</h2>
+        <ul>
+          <li>
+            <a href={phonePrimaryHref}>
+              <Icon name="phone" size={18} /> {phonePrimaryDisplay}
+            </a>
+          </li>
+          {
+            email && (
+              <li>
+                <a href={`mailto:${email}`}>
+                  <Icon name="envelope-simple" size={18} /> {email}
+                </a>
+              </li>
+            )
+          }
+          <li>
+            <a href={whatsappHref} target="_blank" rel="noopener">
+              <Icon name="whatsapp-logo" size={18} /> WhatsApp
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav aria-label="En esta página">
+        <h2>En esta página</h2>
+        <ul>
+          {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="tf__bottom">
+      <p>{year} {brandTop}. Todos los derechos reservados.</p>
+      <ul>
+        {legal.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<aside
+  data-cookie-bar
+  hidden
+  class="tf__cookies"
+  aria-label="Aviso de cookies"
+>
+  <p>{cookieNote}</p>
+  <button type="button" data-cookie-accept class="btn-primary tf__cookie-btn">Entendido</button>
+</aside>
+
+<style>
+  .tf {
+    background: #071a0f;
+    color: #f4f8f5;
+    padding-block: clamp(2.25rem, 7vw, 5.5rem) 1.5rem;
+    padding-inline: 1.25rem;
+  }
+
+  .tf__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .tf__brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .tf__brand-row img {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+  }
+
+  .tf__brand-row strong {
+    display: block;
+    font-variation-settings: 'wdth' 100, 'wght' 700;
+    letter-spacing: 0.14em;
+    font-size: 1rem;
+  }
+
+  .tf__brand-row span {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+    color: rgba(244, 248, 245, 0.5);
+  }
+
+  .tf address {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin-top: 1.5rem;
+    font-style: normal;
+    font-size: 0.875rem;
+    color: rgba(244, 248, 245, 0.68);
+  }
+
+  .tf address span {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .tf address svg {
+    color: #5fd37b;
+    flex: none;
+  }
+
+  .tf nav h2 {
+    font-variation-settings: 'wdth' 96, 'wght' 650;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.75rem;
+    color: #5fd37b;
+  }
+
+  .tf nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tf nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: rgba(244, 248, 245, 0.78);
+  }
+
+  .tf nav a:hover {
+    color: #5fd37b;
+  }
+
+  .tf nav svg {
+    color: #5fd37b;
+    flex: none;
+  }
+
+  .tf__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: clamp(3rem, 5vw, 4rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(244, 248, 245, 0.14);
+    font-size: 0.8125rem;
+    color: rgba(244, 248, 245, 0.5);
+  }
+
+  .tf__bottom ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  .tf__bottom a:hover {
+    color: #5fd37b;
+  }
+
+  .tf__cookies {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    z-index: 40;
+    display: flex;
+    width: calc(100% - 1.5rem);
+    max-width: 42rem;
+    transform: translateX(-50%);
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.875rem;
+    border: 1px solid rgba(10, 30, 18, 0.12);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 12px 40px -18px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    color: rgb(var(--ink));
+  }
+
+  .tf__cookies[hidden] {
+    display: none;
+  }
+
+  .tf__cookies p {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: rgb(var(--ink-soft));
+  }
+
+  .tf__cookie-btn {
+    flex: none;
+    align-self: flex-end;
+    font-size: 0.8125rem;
+  }
+
+  @media (max-width: 639px) {
+    .tf {
+      padding-block-end: 6rem;
+    }
+
+    .tf__grid {
+      gap: 1.75rem;
+    }
+
+    .tf address {
+      margin-top: 1rem;
+    }
+
+    .tf__bottom {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .tf {
+      padding-inline: 2rem;
+    }
+
+    .tf__cookies {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .tf__grid {
+      grid-template-columns: 1.6fr 1fr 1fr;
+    }
+
+    .tf__bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>

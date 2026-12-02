@@ -1,0 +1,269 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  address: string;
+  plusCode?: string;
+  hours: string;
+  hoursNote?: string;
+  areas: string[];
+  coverageNote?: string;
+  mapEmbed: string;
+  mapTitle: string;
+  directionsHref: string;
+  mapIframeTitle?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  address,
+  plusCode,
+  hours,
+  hoursNote,
+  areas,
+  coverageNote,
+  mapEmbed,
+  mapTitle,
+  directionsHref,
+  mapIframeTitle = 'Mapa de ubicación del negocio',
+} = Astro.props;
+---
+
+<section class="section area" id="ubicacion">
+  <div class="wrap area__grid">
+    <div class="reveal area__info">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="area__title">{title}</h2>
+
+      <dl class="area__facts">
+        <div class="area__fact">
+          <dt><Icon name="map-pin" size={18} /> Dirección</dt>
+          <dd>
+            <strong>{address}</strong>
+            {plusCode && <span class="area__extra">Plus Code {plusCode}</span>}
+          </dd>
+        </div>
+
+        <div class="area__fact">
+          <dt><Icon name="clock" size={18} /> Horario</dt>
+          <dd>
+            <strong>{hours}</strong>
+            {hoursNote && <span class="area__extra">{hoursNote}</span>}
+          </dd>
+        </div>
+
+        <div class="area__fact">
+          <dt><Icon name="map-trifold" size={18} /> Cobertura</dt>
+          <dd>
+            <strong>Atendemos {areas.join(' y ')}</strong>
+            {coverageNote && <span class="area__extra">{coverageNote}</span>}
+          </dd>
+        </div>
+      </dl>
+
+      <a href={directionsHref} target="_blank" rel="noopener" class="area__route">
+        Ver ruta en Google Maps
+        <Icon name="arrow-up-right" size={18} />
+      </a>
+    </div>
+
+    <div class="reveal area__map-wrap">
+      <div
+        class="area__map"
+        data-map-shell
+        data-map-url={mapEmbed}
+        data-map-title={mapIframeTitle}
+      >
+        <div class="area__map-placeholder">
+          <Icon name="map-pin" size={32} class="area__map-icon" />
+          <p>El mapa se carga cuando llegas a esta sección.</p>
+        </div>
+      </div>
+      <p class="area__map-caption">{mapTitle}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .area {
+    background: rgb(var(--card));
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .area__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .area__title {
+    margin-top: 0.875rem;
+    max-width: 20ch;
+    font-variation-settings: 'wdth' 78, 'wght' 700;
+    text-transform: uppercase;
+    font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink));
+  }
+
+  .area__facts {
+    margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  }
+
+  .area__fact {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid rgb(var(--ink) / 0.16);
+  }
+
+  .area__fact dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-variation-settings: 'wdth' 96, 'wght' 650;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    color: rgb(var(--brand));
+  }
+
+  .area__fact dd {
+    margin: 0;
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.45;
+    color: rgb(var(--ink));
+  }
+
+  .area__fact dd strong {
+    font-variation-settings: 'wdth' 100, 'wght' 600;
+  }
+
+  .area__extra {
+    display: block;
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: rgb(var(--ink-soft));
+  }
+
+  .area__route {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid rgb(var(--brand));
+    font-variation-settings: 'wdth' 96, 'wght' 650;
+    font-size: 0.9375rem;
+    color: rgb(var(--brand));
+  }
+
+  .area__route:hover {
+    color: rgb(var(--ink));
+    border-color: rgb(var(--ink));
+  }
+
+  .area__map {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--r-lg, 1rem);
+    background: rgb(var(--cream));
+  }
+
+  .area__map-placeholder {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    text-align: center;
+    font-size: 0.9375rem;
+    color: rgb(var(--ink-soft));
+  }
+
+  .area__map-icon {
+    color: rgb(var(--brand));
+  }
+
+  .area__map-caption {
+    margin-top: 0.875rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: rgb(var(--ink-soft));
+  }
+
+  @media (max-width: 899px) {
+    .area {
+      padding-block: 2.25rem;
+    }
+
+    .area__grid {
+      gap: 1.75rem;
+    }
+
+    .area__title {
+      font-size: clamp(1.625rem, 6.6vw, 2.25rem);
+    }
+
+    .area__facts {
+      margin-top: 1.5rem;
+    }
+
+    .area__fact {
+      padding-block: 0.875rem;
+    }
+
+    .area__map {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .area__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    }
+  }
+</style>
+
+<script>
+  // Carga diferida del mapa: solo cuando la sección se acerca al viewport.
+  const shell = document.querySelector<HTMLElement>('[data-map-shell]');
+  if (shell) {
+    const url = shell.dataset.mapUrl || '';
+    const mount = () => {
+      if (!url || shell.querySelector('iframe')) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = url;
+      iframe.title = shell.dataset.mapTitle || 'Mapa de ubicación';
+      iframe.loading = 'lazy';
+      iframe.className = 'absolute inset-0 h-full w-full border-0';
+      shell.innerHTML = '';
+      shell.appendChild(iframe);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            mount();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: '200px 0px' }
+      );
+      observer.observe(shell);
+    } else {
+      mount();
+    }
+  }
+</script>

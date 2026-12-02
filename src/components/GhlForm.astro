@@ -1,0 +1,138 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  formUrl: string;
+  formTitle: string;
+  telHref: string;
+  telDisplay: string;
+  whatsappHref: string;
+  nextSteps: string[];
+}
+
+const { formUrl, formTitle, telHref, telDisplay, whatsappHref, nextSteps } = Astro.props;
+---
+
+<section id="agendar" class="section bg-brand-tint">
+  <div class="wrap grid gap-8 md:grid-cols-2 md:items-start">
+    <div class="reveal">
+      <p class="eyebrow">Agenda o pide urgencia</p>
+      <h2 class="mt-2 text-4xl font-semibold text-ink">Escríbenos y te respondemos en minutos</h2>
+      <p class="mt-4 max-w-[680px] text-lg text-ink-soft">
+        Déjanos tus datos. El mensaje entra directo al sistema de la clínica, así que no se pierde
+        entre chats y el equipo médico lo ve de inmediato.
+      </p>
+
+      <ul class="mt-6 flex flex-col gap-3">
+        {
+          nextSteps.map((step) => (
+            <li class="flex gap-3 text-base text-ink">
+              <Icon name="check-circle" size={24} class="mt-0.5 shrink-0 text-brand" />
+              <span>{step}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        <a href={telHref} class="btn-ghost text-sm">
+          <Icon name="phone" size={16} /> {telDisplay}
+        </a>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener"
+          class="btn-ghost text-sm"
+        >
+          <Icon name="whatsapp-logo" size={16} /> WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="rounded-2xl border border-ink/10 bg-card p-2 shadow-hardSm">
+        <div
+          id="ghl-shell"
+          class="radius-inner relative min-h-[560px] overflow-hidden bg-cream"
+          data-form-url={formUrl}
+        >
+          <!-- Estado de carga: esqueleto con la forma del formulario, no un spinner (B9) -->
+          <div id="ghl-skeleton" class="flex flex-col gap-4 p-5" aria-hidden="true">
+            <div class="h-6 w-2/3 rounded-lg bg-ink/10"></div>
+            <div class="h-12 w-full rounded-lg bg-ink/10"></div>
+            <div class="h-12 w-full rounded-lg bg-ink/10"></div>
+            <div class="h-12 w-full rounded-lg bg-ink/10"></div>
+            <div class="h-12 w-full rounded-lg bg-ink/10"></div>
+            <div class="h-12 w-1/3 rounded-lg bg-brand/30"></div>
+          </div>
+
+          <noscript>
+            <div class="p-5">
+              <p class="text-base text-ink">
+                El formulario necesita JavaScript. Llámanos al
+                <a href={telHref} class="font-semibold text-brand-hover underline">{telDisplay}</a>.
+              </p>
+            </div>
+          </noscript>
+
+          <p id="ghl-error" hidden class="p-5 text-base text-ink">
+            No pudimos cargar el formulario. Llámanos al
+            <a href={telHref} class="font-semibold text-brand-hover underline">{telDisplay}</a> o
+            escríbenos por
+            <a href={whatsappHref} class="font-semibold text-brand-hover underline" target="_blank" rel="noopener">WhatsApp</a>.
+          </p>
+        </div>
+      </div>
+      <p class="mt-2 text-sm text-ink-soft">
+        Tu información se usa solo para agendar y hacer seguimiento de tu mascota.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Carga diferida del iframe de GoHighLevel: solo cuando la sección entra en viewport.
+  const shell = document.getElementById('ghl-shell');
+  const skeleton = document.getElementById('ghl-skeleton');
+  const errorBox = document.getElementById('ghl-error');
+
+  if (shell) {
+    const url = shell.dataset.formUrl || '';
+
+    const mount = () => {
+      if (shell.querySelector('iframe')) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = url;
+      iframe.title = 'Formulario de contacto de Clinica Veterinaria Vital';
+      iframe.loading = 'lazy';
+      iframe.setAttribute('data-form', 'ghl');
+      iframe.className = 'absolute inset-0 h-full w-full border-0 bg-card';
+      iframe.addEventListener('load', () => {
+        skeleton?.remove();
+        iframe.classList.remove('invisible');
+      });
+      iframe.classList.add('invisible');
+      shell.appendChild(iframe);
+
+      window.setTimeout(() => {
+        if (!skeleton?.isConnected) return;
+        if (errorBox instanceof HTMLElement) errorBox.hidden = false;
+      }, 12000);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            mount();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: '300px 0px' }
+      );
+      observer.observe(shell);
+    } else {
+      mount();
+    }
+  }
+</script>
