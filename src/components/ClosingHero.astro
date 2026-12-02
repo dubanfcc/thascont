@@ -1,14 +1,18 @@
 ---
 import Icon from './Icon.astro';
+import manifest from '../../pages/thascont/hero-manifest.json';
 
 /**
  * Portada de THASCONT — direccion de arte aprobada.
  *
  * Fotografia a sangre + velo horizontal: el titular cae sobre la mitad
  * izquierda, casi solida, y la derecha respira para que se vea a la persona.
- * La foto se genera con scripts/hero.mjs; para probar otra, se corre el
- * script con la nueva imagen y este archivo no cambia.
+ * Las rutas vienen de hero-manifest.json, que genera scripts/hero.mjs con
+ * hash de contenido: cambiar de foto cambia la URL y no hay cache vieja.
  */
+const desktopSet = manifest.desktop.map((i) => `${i.src} ${i.w}w`).join(', ');
+const mobileSet = manifest.mobile.map((i) => `${i.src} ${i.w}w`).join(', ');
+const fallback = manifest.desktop.find((i) => i.w === 960) ?? manifest.desktop[0];
 interface Props {
   eyebrow: string;
   headlineTop: string;
@@ -41,18 +45,14 @@ const {
     <source
       media="(max-width: 720px)"
       type="image/webp"
-      srcset="/thascont/hero-m-480.webp 480w, /thascont/hero-m-768.webp 768w"
+      srcset={mobileSet}
       sizes="100vw"
     />
-    <source
-      type="image/webp"
-      srcset="/thascont/hero-640.webp 640w, /thascont/hero-960.webp 960w, /thascont/hero-1312.webp 1312w"
-      sizes="100vw"
-    />
+    <source type="image/webp" srcset={desktopSet} sizes="100vw" />
     <img
-      src="/thascont/hero-960.webp"
-      width="1312"
-      height="732"
+      src={fallback.src}
+      width={manifest.width}
+      height={manifest.height}
       alt=""
       fetchpriority="high"
       decoding="async"

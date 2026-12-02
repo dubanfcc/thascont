@@ -1,0 +1,28 @@
+{
+  "desktop": [
+    {
+      "src": "/thascont/hero-1975194c-1312.webp",
+      "w": 1312
+    },
+    {
+      "src": "/thascont/hero-1975194c-960.webp",
+      "w": 960
+    },
+    {
+      "src": "/thascont/hero-1975194c-640.webp",
+      "w": 640
+    }
+  ],
+  "mobile": [
+    {
+      "src": "/thascont/hero-m-1975194c-768.webp",
+      "w": 768
+    },
+    {
+      "src": "/thascont/hero-m-1975194c-480.webp",
+      "w": 480
+    }
+  ],
+  "width": 1312,
+  "height": 656
+}
