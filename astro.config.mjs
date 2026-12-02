@@ -12,13 +12,20 @@ import { fileURLToPath } from 'node:url';
  */
 const client = process.env.CLIENT;
 /**
- * El dominio del sitio se resuelve en este orden: SITE_URL explicita, la URL
- * que Vercel inyecta en cada build (produccion y previews) y, como ultimo
- * recurso, el dominio de la veterinaria para no romper el desarrollo local.
+ * Dominio del sitio, en orden de prioridad:
+ *   1. SITE_URL, explicita (dominio propio cuando exista).
+ *   2. VERCEL_PROJECT_PRODUCTION_URL, el dominio estable de produccion.
+ *   3. VERCEL_URL, la URL del despliegue concreto (incluye hash en previews).
+ *   4. El dominio de la veterinaria, para no romper el desarrollo local.
+ * Se usa la 2 antes que la 3 porque el canonical no debe apuntar al hash
+ * de un despliegue que cambia en cada push.
  */
+const vercelUrl =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || '';
+
 const site =
   process.env.SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://vital-veterinaria.pages.dev');
+  (vercelUrl ? `https://${vercelUrl}` : 'https://vital-veterinaria.pages.dev');
 
 if (!client) {
   throw new Error(
