@@ -9,7 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "dev:vital": "cross-env CLIENT=vital-veterinaria astro dev",
-    "build:vital": "cross-env CLIENT=vital-veterinaria astro build"
+    "build:vital": "cross-env CLIENT=vital-veterinaria astro build",
+    "hero": "node scripts/hero.mjs"
   },
   "dependencies": {
     "astro": "^5.13.0",

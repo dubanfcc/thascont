@@ -2,12 +2,12 @@
 import Icon from './Icon.astro';
 
 /**
- * Portada de THASCONT — dirección de arte aprobada.
+ * Portada de THASCONT — direccion de arte aprobada.
  *
- * Fotografía a sangre + velo: el titular cae sobre la zona oscura de la
- * izquierda y el objeto (lentes y portátil) queda libre a la derecha.
- * No hay tabla de comprobantes ni panel flotante: se retiraron porque
- * eran datos inventados.
+ * Fotografia a sangre + velo horizontal: el titular cae sobre la mitad
+ * izquierda, casi solida, y la derecha respira para que se vea a la persona.
+ * La foto se genera con scripts/hero.mjs; para probar otra, se corre el
+ * script con la nueva imagen y este archivo no cambia.
  */
 interface Props {
   eyebrow: string;
@@ -41,18 +41,18 @@ const {
     <source
       media="(max-width: 720px)"
       type="image/webp"
-      srcset="/thascont/hero-cierre-m-480.webp 480w, /thascont/hero-cierre-m-768.webp 768w"
+      srcset="/thascont/hero-m-480.webp 480w, /thascont/hero-m-768.webp 768w"
       sizes="100vw"
     />
     <source
       type="image/webp"
-      srcset="/thascont/hero-cierre-640.webp 640w, /thascont/hero-cierre-960.webp 960w, /thascont/hero-cierre-1312.webp 1312w"
+      srcset="/thascont/hero-640.webp 640w, /thascont/hero-960.webp 960w, /thascont/hero-1312.webp 1312w"
       sizes="100vw"
     />
     <img
-      src="/thascont/hero-cierre.jpg"
+      src="/thascont/hero-960.webp"
       width="1312"
-      height="666"
+      height="732"
       alt=""
       fetchpriority="high"
       decoding="async"
@@ -100,9 +100,8 @@ const {
   .hero {
     position: relative;
     display: flex;
-    /* La navegación ocupa ~70 px arriba: descontarla deja ver la cinta
-       siguiente al terminar la primera pantalla. */
-    min-height: calc(100svh - 4.5rem);
+    /* 88 % de la pantalla: la cinta verde asoma y se intuye que hay mas. */
+    min-height: 88svh;
     align-items: center;
     overflow: hidden;
     background: #0a1e12;
@@ -124,34 +123,33 @@ const {
 
   .hero__media img {
     object-fit: cover;
-    /* 100 % horizontal conserva la patilla derecha de los lentes, que a 72 %
-       quedaba cortada por el borde del viewport. */
-    object-position: 100% 100%;
+    object-position: 50% 26%;
+    /* La foto tiene que leerse como fondo, no como protagonista. */
+    filter: saturate(0.8) brightness(0.78);
   }
 
-  /* Velo: opaco donde va el titular, abierto donde está el objeto.
-     El tramo 30 %–86 % deja leer el portátil y las gafas. */
+  /* Velo horizontal: casi solido bajo el titular, abierto a la derecha.
+     Nunca baja de 0,5 para que la foto no compita con el texto. */
   .hero__scrim {
     position: absolute;
     inset: 0;
     z-index: 1;
     background:
       linear-gradient(
-        90deg,
+        100deg,
         rgba(10, 30, 18, 0.95) 0%,
-        rgba(10, 30, 18, 0.9) 28%,
-        rgba(10, 30, 18, 0.66) 46%,
-        rgba(10, 30, 18, 0.32) 62%,
-        rgba(10, 30, 18, 0.1) 80%,
-        rgba(10, 30, 18, 0.36) 100%
+        rgba(10, 30, 18, 0.9) 32%,
+        rgba(10, 30, 18, 0.78) 52%,
+        rgba(10, 30, 18, 0.62) 72%,
+        rgba(10, 30, 18, 0.5) 100%
       ),
       linear-gradient(
         180deg,
-        rgba(10, 30, 18, 0.62) 0%,
-        rgba(10, 30, 18, 0) 26%,
-        rgba(10, 30, 18, 0) 66%,
-        rgba(10, 30, 18, 0.2) 86%,
-        rgba(10, 30, 18, 0.7) 100%
+        rgba(10, 30, 18, 0.55) 0%,
+        rgba(10, 30, 18, 0) 22%,
+        rgba(10, 30, 18, 0) 60%,
+        rgba(10, 30, 18, 0.45) 88%,
+        rgba(10, 30, 18, 0.88) 100%
       );
   }
 
@@ -265,15 +263,16 @@ const {
     }
 
     .hero__media img {
-      object-position: 60% 50%;
+      object-position: 50% 30%;
     }
 
     .hero__scrim {
       background: linear-gradient(
         180deg,
-        rgba(10, 30, 18, 0.8) 0%,
-        rgba(10, 30, 18, 0.62) 34%,
-        rgba(10, 30, 18, 0.86) 100%
+        rgba(10, 30, 18, 0.88) 0%,
+        rgba(10, 30, 18, 0.6) 45%,
+        rgba(10, 30, 18, 0.7) 72%,
+        rgba(10, 30, 18, 0.92) 100%
       );
     }
 
