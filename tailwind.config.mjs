@@ -30,6 +30,7 @@ export default {
       },
       fontFamily: {
         sans: ['Poppins', 'system-ui', 'sans-serif'],
+        brand: ['Archivo', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         hard: '6px 6px 0 0 rgb(var(--ink))',

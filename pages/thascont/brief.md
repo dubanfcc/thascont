@@ -7,8 +7,8 @@ Intake congelado en diciembre de 2026. Todo el copy de la landing sale de este d
 - **Razón comercial:** THASCONT
 - **Titular:** José Ancízar Tovar Herrera
 - **Perfil:** contador público y asesor contable, tributario y financiero
-- **Especialidades:** revisoría fiscal y gerencia tributaria; auditoría forense
-- **Trayectoria:** 20 años de ejercicio, más de 50 empresas atendidas
+- **Especialidades:** revisoría fiscal y gerencia tributaria; auditoría forense; diplomado en normas internacionales NIIF
+- **Trayectoria:** desde el año 2000 como fundador de THASCONT, 26 años de ejercicio, más de 50 empresas atendidas
 - **Sede:** Villeta, Cundinamarca. Atención virtual al resto del país
 - **Equipo:** José Ancízar Tovar Herrera (contador público), Yuri Fernanda (contadora pública), Ángela Hernández y Alejandra Hernández (auxiliares contables)
 
@@ -29,7 +29,7 @@ Mapa  https://maps.app.goo.gl/CemaWjsfUTL5K29t6
 - **Público:** empresas y sociedades (SAS, sociedades comerciales, empresas familiares).
 - **Acción principal:** conversación por WhatsApp con mensaje prellenado. Teléfono y correo como secundarios.
 - **Sin formulario:** no hay GHL ni backend. Un formulario que no envía a ningún lado resta más de lo que suma.
-- **Sin testimonios:** el negocio todavía no tiene redes ni reseñas verificables. Se reemplaza por trayectoria con cifras reales (20 años, más de 50 empresas, 3 especialidades). No se inventan reseñas ni `aggregateRating` en el schema.
+- **Sin testimonios:** el negocio todavía no tiene redes ni reseñas verificables. Se reemplaza por trayectoria con cifras reales (26 años, más de 50 empresas, 3 especialidades). No se inventan reseñas ni `aggregateRating` en el schema.
 
 ## Sistema visual
 

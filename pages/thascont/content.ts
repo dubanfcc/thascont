@@ -33,23 +33,17 @@ export const navLinks = [
 ];
 
 export const hero = {
-  eyebrow: 'Contadores públicos · Villeta y clientes en todo el país',
   headlineTop: 'Tu empresa en regla,',
   headlineAccent: 'sin sanciones',
   headlineTail: 'de la DIAN',
-  sub: 'Contabilidad, impuestos, nómina y revisoría fiscal para empresas. Un solo equipo, con el contador público a la cabeza de cada entrega.',
+  sub: 'Contabilidad, impuestos, nómina y revisoría fiscal para empresas en Villeta y todo el país. Un solo equipo, con el contador público a la cabeza de cada entrega.',
   ctaLabel: 'Hablar por WhatsApp',
-  proof: ['Revisoría fiscal', 'Gerencia tributaria', 'Auditoría forense'],
+  proofLabel: 'Especialistas en',
+  proof: ['Revisoría fiscal', 'Gerencia tributaria', 'Auditoría forense', 'NIIF'],
 };
 
 /** Palabras de la cinta posterior a la portada: frentes reales de trabajo. */
 export const ribbon = ['Renta', 'IVA', 'Retención', 'Nómina', 'ICA', 'PILA'];
-
-export const trustStrip = {
-  areaLabel: 'Atendemos',
-  areas: ['Villeta', 'Cundinamarca', 'Todo el país de forma virtual'],
-  specialties: ['Contador público', 'Revisoría fiscal', 'Gerencia tributaria', 'Auditoría forense'],
-};
 
 export const taglineLines = [
   'Una sanción de la DIAN cuesta más',
@@ -68,7 +62,7 @@ export const problemSolution = {
   ],
   solutionTitle: 'Lo que cambia con THASCONT',
   solutions: [
-    'Un contador público identificado, con teléfono directo y respuesta dentro del horario de oficina.',
+    'Un contador público identificado, con teléfono directo.',
     'Estados financieros mensuales con margen, flujo de caja y cartera, listos para junta o banco.',
     'Nómina y seguridad social programadas antes del vencimiento, sin recargos ni intereses.',
     'Cada cifra con soporte y papeles de trabajo, para que responderle a un socio tome minutos.',
@@ -77,7 +71,7 @@ export const problemSolution = {
 
 export const benefits = {
   eyebrow: 'Lo que ganas',
-  title: 'Cuatro razones para cambiar de contador',
+  title: 'Tres razones para cambiar de contador',
   items: [
     {
       icon: 'calendar-check',
@@ -88,11 +82,6 @@ export const benefits = {
       icon: 'receipt',
       title: 'Cero vencimientos olvidados',
       body: 'Calendario tributario armado sobre el NIT de la empresa, con aviso antes de cada fecha.',
-    },
-    {
-      icon: 'file-text',
-      title: 'Requerimientos contestados',
-      body: 'Respuesta dentro del plazo de la DIAN, con los documentos que sostienen cada cifra.',
     },
     {
       icon: 'seal-check',
@@ -106,7 +95,7 @@ export const services = {
   eyebrow: 'Servicios',
   title: 'Ocho frentes cubiertos por la misma firma',
   intro:
-    'Desde la contabilidad mensual hasta un dictamen forense. La empresa no tiene que repartir su información entre varios proveedores.',
+    'Desde la contabilidad mensual hasta un dictamen forense, sin repartir la información entre varios proveedores.',
   items: [
     {
       icon: 'calculator',
@@ -181,8 +170,7 @@ export const founder = {
   eyebrow: 'Quién responde',
   title: 'Quién firma lo que entregamos',
   paragraphs: [
-    'José Ancízar Tovar Herrera es contador público y asesor contable, tributario y financiero. Acompaña a empresas de Villeta y de la región en su contabilidad, sus impuestos y sus discusiones con la DIAN.',
-    'La firma se apoya en tres especialidades: revisoría fiscal y gerencia tributaria por un lado, y auditoría forense por el otro. Esa combinación permite mirar los mismos números desde el cumplimiento, desde la estrategia y desde la prueba cuando algo no cuadra.',
+    'José Ancízar Tovar Herrera es contador público y asesor contable, tributario y financiero. Fundó THASCONT en el año 2000 y desde entonces acompaña a empresas de Villeta y de la región en su contabilidad, sus impuestos y sus discusiones con la DIAN.',
   ],
   credentials: [
     {
@@ -197,6 +185,10 @@ export const founder = {
       title: 'Especialista en auditoría forense',
       meta: 'Revisión de movimientos y dictámenes técnicos para procesos judiciales y disciplinarios.',
     },
+    {
+      title: 'Diplomado en normas internacionales NIIF',
+      meta: 'Aplicación de los estándares internacionales de información financiera en pymes y sociedades.',
+    },
   ],
   signatureName: 'José Ancízar Tovar Herrera',
   signatureRole: 'Contador público · THASCONT',
@@ -206,7 +198,7 @@ export const team = {
   eyebrow: 'El equipo',
   title: 'Las personas detrás de los números',
   intro:
-    'El trabajo del mes no lo hace una sola persona. Contabilidad, nómina y revisoría se reparten en el equipo, con el contador público a la cabeza de cada entrega.',
+    'El trabajo del mes no lo hace una sola persona. Contabilidad, nómina y revisoría se reparten en el equipo.',
 };
 
 export const teamMembers = [
@@ -246,11 +238,11 @@ export const teamMembers = [
 
 export const trackRecord = {
   eyebrow: 'Trayectoria',
-  title: 'Veinte años haciendo esto, no veinte meses',
+  title: 'Desde el año 2000 haciendo esto, no desde el mes pasado',
   intro:
-    'THASCONT no nació con una aplicación ni con una campaña. Se construyó empresa por empresa, en Villeta, con clientes que siguen entregando su contabilidad cada mes.',
+    'Se construyó empresa por empresa, en Villeta, con clientes que siguen entregando su contabilidad cada mes.',
   stats: [
-    { value: '20', label: 'años de ejercicio' },
+    { value: '26', label: 'años de ejercicio' },
     { value: '+50', label: 'empresas atendidas' },
     { value: '3', label: 'especialidades' },
   ],
@@ -267,7 +259,7 @@ export const areas = {
   hours: 'Lunes a viernes de 8:00 a. m. a 5:30 p. m.',
   hoursNote: 'Sábados de 8:00 a. m. a 12:30 p. m.',
   coverageNote:
-    'La atención virtual está disponible para todo el país: documentos, firmas y radicados se manejan de forma digital.',
+    'Documentos, firmas y radicados se manejan de forma digital.',
   mapTitle: 'Oficina de THASCONT en Villeta, a pocas cuadras del parque principal.',
   mapIframeTitle: 'Mapa de la oficina de THASCONT en Calle 4 #8 29, Villeta',
   directionsHref: 'https://maps.app.goo.gl/CemaWjsfUTL5K29t6',
@@ -277,7 +269,7 @@ export const areas = {
 
 export const faq = {
   eyebrow: 'Preguntas frecuentes',
-  title: 'Lo que preguntan antes de cambiar de contador',
+  title: 'Lo que preguntan antes de empezar',
   intro:
     'Si la duda no está aquí, escríbenos por WhatsApp al 310 8009407 y la respondemos el mismo día hábil.',
   items: [
@@ -287,7 +279,7 @@ export const faq = {
     },
     {
       q: '¿Qué incluye el servicio mensual de contabilidad?',
-      a: 'Registro de facturas y comprobantes, conciliaciones bancarias, nómina y seguridad social, declaraciones de IVA y retención, y estados financieros mensuales. La revisoría fiscal se contrata aparte porque la ley exige independencia entre quien registra y quien vigila.',
+      a: 'Registro de facturas y comprobantes, conciliaciones bancarias, nómina y seguridad social, declaraciones de IVA y retención, y estados financieros mensuales.',
     },
     {
       q: '¿Cuánto cuesta?',
@@ -351,7 +343,7 @@ export const riskReversal = {
       body: 'Antes de presentar se revisa la declaración y se avisa de cualquier riesgo. Nunca se firma a ciegas.',
     },
   ],
-  note: 'Si algo no cuadra, se habla con el contador público directamente. Cada caso se revisa y se corrige antes de que se convierta en una sanción.',
+  note: 'Si algo no cuadra, lo revisa el contador público directamente.',
 };
 
 export const finalCta = {

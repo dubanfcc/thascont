@@ -14,7 +14,7 @@ const desktopSet = manifest.desktop.map((i) => `${i.src} ${i.w}w`).join(', ');
 const mobileSet = manifest.mobile.map((i) => `${i.src} ${i.w}w`).join(', ');
 const fallback = manifest.desktop.find((i) => i.w === 960) ?? manifest.desktop[0];
 interface Props {
-  eyebrow: string;
+  eyebrow?: string;
   headlineTop: string;
   headlineAccent: string;
   headlineTail: string;
@@ -23,6 +23,7 @@ interface Props {
   ctaHref: string;
   phoneDisplay: string;
   phoneHref: string;
+  proofLabel?: string;
   proof: string[];
 }
 
@@ -36,6 +37,7 @@ const {
   ctaHref,
   phoneDisplay,
   phoneHref,
+  proofLabel,
   proof,
 } = Astro.props;
 ---
@@ -61,7 +63,7 @@ const {
   <div class="hero__scrim" aria-hidden="true"></div>
 
   <div class="wrap hero__inner">
-    <p class="hero__eyebrow">{eyebrow}</p>
+    {eyebrow && <p class="hero__eyebrow">{eyebrow}</p>}
 
     <h1 class="hero__title">
       {headlineTop}<br />
@@ -82,6 +84,7 @@ const {
         </a>
       </div>
 
+      {proofLabel && <p class="hero__proof-label">{proofLabel}</p>}
       <ul class="hero__proof">
         {
           proof.map((item) => (
@@ -168,15 +171,6 @@ const {
     }
   }
 
-  .hero__eyebrow {
-    margin-bottom: 1.125rem;
-    font-variation-settings: 'wdth' 96, 'wght' 600;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    font-size: 0.75rem;
-    color: #5fd37b;
-  }
-
   .hero__title {
     max-width: 100%;
     font-variation-settings: 'wdth' 78, 'wght' 750;
@@ -229,6 +223,19 @@ const {
   .hero__phone:hover {
     border-color: rgba(244, 248, 245, 0.7);
     background: rgba(244, 248, 245, 0.08);
+  }
+
+  .hero__proof-label {
+    margin: 1.625rem 0 0;
+    font-variation-settings: 'wdth' 96, 'wght' 650;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.6875rem;
+    color: rgba(244, 248, 245, 0.62);
+  }
+
+  .hero__proof-label + .hero__proof {
+    margin-top: 0.5rem;
   }
 
   .hero__proof {

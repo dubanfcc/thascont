@@ -47,11 +47,6 @@ const { lines, commitments = [], note } = Astro.props;
       }
     </div>
 
-    <div class="tagline__foot">
-      <span class="tagline__rule" aria-hidden="true"></span>
-      <span>THASCONT · Contadores públicos · Villeta</span>
-    </div>
-
     {
       commitments.length > 0 && (
         <ul class="tagline__commitments">
@@ -120,26 +115,6 @@ const { lines, commitments = [], note } = Astro.props;
     /* Reparte las palabras de cada línea: sin esto quedaba "LLEVADA." sola. */
     text-wrap: balance;
     color: rgb(var(--ink));
-  }
-
-  .tagline__foot {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-top: clamp(2.5rem, 5vw, 4rem);
-    font-variation-settings: 'wdth' 96, 'wght' 600;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 0.75rem;
-    color: rgb(var(--ink-soft));
-  }
-
-  .tagline__rule {
-    display: block;
-    width: clamp(2rem, 6vw, 4.5rem);
-    height: 1px;
-    flex: none;
-    background: rgb(var(--brand));
   }
 
   .tagline__commitments {

@@ -23,7 +23,6 @@ interface Props {
 
 const {
   brandTop,
-  brandSub,
   links,
   phoneDisplay,
   phoneHref,
@@ -35,8 +34,67 @@ const {
 } = Astro.props;
 ---
 
-<header class="sticky top-0 z-40">
-  <nav class="nav-island px-2 py-2" aria-label="Navegación principal">
+<header
+  class="sticky top-0 z-40 border-b border-ink/10 bg-white backdrop-blur-xl lg:border-0 lg:bg-transparent lg:backdrop-blur-none"
+>
+  <!-- Móvil / tablet: barra tipo app (<1024px) -->
+  <nav class="lg:hidden" aria-label="Navegación principal">
+    <div class="grid grid-cols-[3rem_1fr_3rem] items-center px-3 py-2.5">
+      <button
+        type="button"
+        id="nav-toggle"
+        class="flex h-11 w-11 items-center justify-center justify-self-start rounded-lg border border-ink/15"
+        aria-expanded="false"
+        aria-controls="nav-overlay"
+        aria-label="Abrir menú"
+      >
+        <span class="sr-only">Menú</span>
+        <span class="relative flex h-5 w-5 items-center justify-center">
+          <span
+            data-bar="1"
+            class="absolute h-0.5 w-5 rounded-full bg-ink transition-all duration-700 ease-fluid"
+          ></span>
+          <span
+            data-bar="2"
+            class="absolute h-0.5 w-5 translate-y-1.5 rounded-full bg-ink transition-all duration-700 ease-fluid"
+          ></span>
+          <span
+            data-bar="3"
+            class="absolute h-0.5 w-5 -translate-y-1.5 rounded-full bg-ink transition-all duration-700 ease-fluid"
+          ></span>
+        </span>
+      </button>
+
+      <a
+        href="#inicio"
+        aria-label={`${brandTop}, ir al inicio`}
+        class="flex items-center justify-center gap-2 rounded-lg px-1 py-0.5 transition-all duration-700 ease-fluid"
+      >
+        {
+          logoSrc ? (
+            <img src={logoSrc} alt="" width="40" height="40" class="h-10 w-10 object-contain" />
+          ) : (
+            <span
+              class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand text-lg font-semibold text-white"
+              aria-hidden="true">{brandMark}</span
+            >
+          )
+        }
+        <span class="min-w-0 truncate font-brand text-xl font-extrabold uppercase leading-none tracking-tight text-ink">{brandTop}</span>
+      </a>
+
+      <a
+        href={phoneHref}
+        aria-label={`Llamar al ${phoneDisplay}`}
+        class="flex h-11 w-11 items-center justify-center justify-self-end rounded-lg text-ink transition-all duration-700 ease-fluid hover:bg-brand-tint"
+      >
+        <Icon name="phone" size={20} />
+      </a>
+    </div>
+  </nav>
+
+  <!-- Escritorio: isla flotante (>=1024px) -->
+  <nav class="nav-island hidden px-2 py-2 lg:block" aria-label="Navegación principal">
     <div class="flex items-center gap-2">
       <a
         href="#inicio"
@@ -44,21 +102,18 @@ const {
       >
         {
           logoSrc ? (
-            <img src={logoSrc} alt="" width="32" height="32" class="h-8 w-8 object-contain" />
+            <img src={logoSrc} alt="" width="40" height="40" class="h-10 w-10 object-contain" />
           ) : (
             <span
-              class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-base font-semibold text-white"
+              class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand text-lg font-semibold text-white"
               aria-hidden="true">{brandMark}</span
             >
           )
         }
-        <span class="flex flex-col leading-none">
-          <span class="text-base font-semibold text-ink">{brandTop}</span>
-          <span class="text-xs text-ink-soft">{brandSub}</span>
-        </span>
+        <span class="font-brand text-xl font-extrabold uppercase leading-none tracking-tight text-ink">{brandTop}</span>
       </a>
 
-      <ul class="hidden items-center lg:flex">
+      <ul class="flex items-center">
         {
           links.map((link) => (
             <li>
@@ -73,98 +128,93 @@ const {
         }
       </ul>
 
-      <div class="hidden items-center gap-1 md:flex">
+      <div class="flex items-center gap-1">
         <a href={phoneHref} class="btn-ghost text-sm">
           <Icon name="phone" size={16} />
           {phoneDisplay}
         </a>
         <a href={ctaHref} class="btn-primary text-sm">{ctaLabel}</a>
       </div>
-
-      <button
-        type="button"
-        id="nav-toggle"
-        class="relative flex h-8 w-8 items-center justify-center rounded-lg border border-ink/15 md:hidden"
-        aria-expanded="false"
-        aria-controls="nav-overlay"
-        aria-label="Abrir menú"
-      >
-        <span class="sr-only">Menú</span>
-        <span
-          data-bar="1"
-          class="absolute h-0.5 w-5 rounded-full bg-ink transition-all duration-700 ease-fluid"
-        ></span>
-        <span
-          data-bar="2"
-          class="absolute h-0.5 w-5 translate-y-1.5 rounded-full bg-ink transition-all duration-700 ease-fluid"
-        ></span>
-        <span
-          data-bar="3"
-          class="absolute h-0.5 w-5 -translate-y-1.5 rounded-full bg-ink transition-all duration-700 ease-fluid"
-        ></span>
-      </button>
     </div>
   </nav>
+</header>
 
-  <!-- Expansión tipo modal con vidrio pesado (B7) -->
-  <div
-    id="nav-overlay"
-    hidden
-    class="fixed inset-0 z-50 hidden flex-col justify-between gap-6 bg-white/80 p-6 backdrop-blur-3xl md:hidden"
-  >
-    <div class="flex items-center justify-between">
-      <span class="text-base font-semibold text-ink">{brandTop}</span>
-      <button
-        type="button"
-        id="nav-close"
-        class="relative flex h-8 w-8 items-center justify-center rounded-lg border border-ink/15"
-        aria-label="Cerrar menú"
-      >
-        <span
-          class="absolute h-0.5 w-5 rotate-45 rounded-full bg-ink transition-all duration-700 ease-fluid"
-        ></span>
-        <span
-          class="absolute h-0.5 w-5 -rotate-45 rounded-full bg-ink transition-all duration-700 ease-fluid"
-        ></span>
-      </button>
-    </div>
-
-    <ul class="flex flex-col gap-1">
+<!-- Menú móvil a pantalla completa. Vive fuera del header: backdrop-blur en el
+     header lo convertiría en containing block y rompería el `fixed inset-0`. -->
+<div
+  id="nav-overlay"
+  hidden
+  class="fixed inset-0 z-50 hidden flex-col justify-between gap-6 overflow-y-auto bg-white p-6 shadow-2xl lg:hidden"
+>
+  <div class="flex items-center justify-between">
+    <a
+      href="#inicio"
+      aria-label={`${brandTop}, ir al inicio`}
+      class="flex items-center gap-2"
+      data-nav-link
+    >
       {
-        links.map((link, index) => (
-          <li>
-            <a
-              href={link.href}
-              data-nav-link
-              class="block translate-y-12 rounded-xl px-2 py-2 text-3xl font-semibold text-ink opacity-0 transition-all duration-700 ease-fluid"
-              style={`transition-delay: ${100 + index * 50}ms`}
-            >
-              {link.label}
-            </a>
-          </li>
-        ))
+        logoSrc ? (
+          <img src={logoSrc} alt="" width="32" height="32" class="h-8 w-8 object-contain" />
+        ) : (
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-base font-semibold text-white"
+            aria-hidden="true">{brandMark}</span
+          >
+        )
       }
-    </ul>
+      <span class="font-brand text-lg font-extrabold uppercase tracking-tight text-ink">{brandTop}</span>
+    </a>
+    <button
+      type="button"
+      id="nav-close"
+      class="relative flex h-8 w-8 items-center justify-center rounded-lg border border-ink/15"
+      aria-label="Cerrar menú"
+    >
+      <span
+        class="absolute h-0.5 w-5 rotate-45 rounded-full bg-ink transition-all duration-700 ease-fluid"
+      ></span>
+      <span
+        class="absolute h-0.5 w-5 -rotate-45 rounded-full bg-ink transition-all duration-700 ease-fluid"
+      ></span>
+    </button>
+  </div>
 
-    <div class="flex flex-col gap-2">
-      <a href={ctaHref} class="btn-primary w-full" data-nav-link>{ctaLabel}</a>
-      <div class="flex gap-2">
-        <a href={phoneHref} class="btn-ghost flex-1 text-sm">
-          <Icon name="phone" size={16} /> Llamar
-        </a>
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener"
-          class="btn-ghost flex-1 text-sm"
-          data-nav-link
-        >
-          <Icon name="whatsapp-logo" size={16} /> WhatsApp
-        </a>
-      </div>
+  <ul class="flex flex-col gap-1">
+    {
+      links.map((link, index) => (
+        <li>
+          <a
+            href={link.href}
+            data-nav-link
+            class="block translate-y-12 rounded-xl px-2 py-2 text-3xl font-semibold text-ink opacity-0 transition-all duration-700 ease-fluid"
+            style={`transition-delay: ${100 + index * 50}ms`}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="flex flex-col gap-2">
+    <a href={ctaHref} class="btn-primary w-full" data-nav-link>{ctaLabel}</a>
+    <div class="flex gap-2">
+      <a href={phoneHref} class="btn-ghost flex-1 text-sm">
+        <Icon name="phone" size={16} /> Llamar
+      </a>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener"
+        class="btn-ghost flex-1 text-sm"
+        data-nav-link
+      >
+        <Icon name="whatsapp-logo" size={16} /> WhatsApp
+      </a>
     </div>
   </div>
-</header>
+</div>
 
 <script>
   const toggle = document.getElementById('nav-toggle');
