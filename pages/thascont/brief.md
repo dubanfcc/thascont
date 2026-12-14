@@ -60,8 +60,9 @@ Hero, credenciales, tagline, problema y solución, beneficios, servicios, cómo 
 pages/thascont/
   brief.md  content.ts  seo.json
   index.astro  404.astro  privacidad.astro  terminos.astro
-  assets/  ancizar-oficina.jpg  ancizar-oficina-2.jpg  team.jpg
-           angela.png  alejandra.png  yuri.png
+  assets/  alejandra.png  ancizar-oficina.jpg  ancizar-oficina-2.jpg
+           ancizar.jpg_65becfc2_2K.jpg  angela.png  hero-contador.jpg
+           hero-oficina.jpg  team-nuevo.webp  team.jpg  yuri.png
 src/components/
   ClosingHero.astro   (nuevo, exclusivo de THASCONT)
   Founder.astro       (nuevo)
@@ -71,6 +72,5 @@ src/components/
 
 ## Pendientes conocidos
 
-- Apellido de Yuri Fernanda.
 - Dominio definitivo. El sitio construye con `SITE_URL`; por defecto usa `https://thascont.pages.dev`.
 - Video propio de la oficina, si algún día se quiere reemplazar el SVG por material grabado.
