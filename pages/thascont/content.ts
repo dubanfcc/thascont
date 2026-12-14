@@ -58,14 +58,14 @@ export const problemSolution = {
     'El contador anterior no responde y el requerimiento de la DIAN ya tiene fecha límite.',
     'La contabilidad se hace solo para declarar, así que nadie sabe cuánto gana la empresa en realidad.',
     'La nómina y los aportes quedaron atrasados y hoy generan intereses que nadie presupuestó.',
-    'Un socio pide cuentas y no hay forma de explicar en qué se fue la plata.',
+    'Un socio, un banco o quien lo requiera pide cuentas y no hay forma de explicar en qué se fue la plata.',
   ],
   solutionTitle: 'Lo que cambia con THASCONT',
   solutions: [
     'Un contador público identificado, con teléfono directo.',
-    'Estados financieros mensuales con margen, flujo de caja y cartera, listos para junta o banco.',
+    'Estados financieros mensuales con margen, flujo de caja y cartera, listos para junta, banco o quien los requiera.',
     'Nómina y seguridad social programadas antes del vencimiento, sin recargos ni intereses.',
-    'Cada cifra con soporte y papeles de trabajo, para que responderle a un socio tome minutos.',
+    'Cada cifra con soporte y papeles de trabajo, para responderle a un socio, a un banco o a quien lo requiera en minutos.',
   ],
 };
 
@@ -212,26 +212,26 @@ export const teamMembers = [
   },
   {
     key: 'yuri',
-    name: 'Yuri Fernanda',
+    name: 'Yuri Fernanda Morera',
     role: 'Contadora pública',
-    note: 'Contabilidad de sociedades y declaraciones tributarias.',
-    alt: 'Yuri Fernanda, contadora pública de THASCONT',
+    note: 'Declaraciones tributarias, información exógena y requerimientos de la DIAN.',
+    alt: 'Yuri Fernanda Morera, contadora pública de THASCONT',
     position: 'center 12%',
   },
   {
     key: 'angela',
     name: 'Ángela Hernández',
-    role: 'Auxiliar contable',
-    note: 'Registro de comprobantes, conciliaciones y archivo.',
-    alt: 'Ángela Hernández, auxiliar contable de THASCONT',
+    role: 'Contadora pública',
+    note: 'Contabilidad de sociedades, conciliaciones bancarias y cierre mensual.',
+    alt: 'Ángela Hernández, contadora pública de THASCONT',
     position: 'center 12%',
   },
   {
     key: 'alejandra',
     name: 'Alejandra Hernández',
-    role: 'Auxiliar contable',
+    role: 'Tecnóloga en contabilidad',
     note: 'Nómina, seguridad social y soportes de cartera.',
-    alt: 'Alejandra Hernández, auxiliar contable de THASCONT',
+    alt: 'Alejandra Hernández, tecnóloga en contabilidad de THASCONT',
     position: 'center 12%',
   },
 ];
@@ -335,7 +335,7 @@ export const riskReversal = {
     {
       icon: 'seal-check',
       title: 'Cada cifra con soporte',
-      body: 'Si un socio o un banco pregunta por un movimiento, se responde con el documento que lo respalda.',
+      body: 'Si un socio, un banco o quien lo requiera pregunta por un movimiento, se responde con el documento que lo respalda.',
     },
     {
       icon: 'shield-check',

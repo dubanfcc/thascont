@@ -10,7 +10,7 @@ Intake congelado en diciembre de 2026. Todo el copy de la landing sale de este d
 - **Especialidades:** revisoría fiscal y gerencia tributaria; auditoría forense; diplomado en normas internacionales NIIF
 - **Trayectoria:** desde el año 2000 como fundador de THASCONT, 26 años de ejercicio, más de 50 empresas atendidas
 - **Sede:** Villeta, Cundinamarca. Atención virtual al resto del país
-- **Equipo:** José Ancízar Tovar Herrera (contador público), Yuri Fernanda (contadora pública), Ángela Hernández y Alejandra Hernández (auxiliares contables)
+- **Equipo:** José Ancízar Tovar Herrera (contador público), Yuri Fernanda Morera (contadora pública), Ángela Hernández (contadora pública) y Alejandra Hernández (tecnóloga en contabilidad, cursa octavo semestre)
 
 ## NAP
 
